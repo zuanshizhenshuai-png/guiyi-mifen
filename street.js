@@ -90,7 +90,7 @@ function iconDishW(i){return svg(230,145,g(3,3,dish(i,1),.49))}
 function labelW(name,art){return '<span class="artW">'+art+'</span><b>'+name+'</b>'}
 function homePadW(){
  const a=storyRecord();
- let opts=[['米粉谱',g(115,68,notebook(),.68,-9),openBook],['换装间',g(21,10,bare(costumePart(0,0)),.93),()=>hubOpen('free','wear')],['花车游行',g(115,70,silkBall(),.89,-10),()=>hubOpen('free','parade')],['街坊剧场',g(116,90,portrait(0,{eyes:'joy',mouth:'big'}),.79),()=>visitCast7()],['动画短片',g(115,70,r(-78,-48,156,96,14,'#0c8078',line,7)+p('M-16 -30L33 0L-16 29Z','#ffdf67',line,5)+rep(4,i=>r(i*37-64,-56,20,16,4,'#fffce7',line,4)),1,-6),()=>playReel()],['店铺管理',g(55,8,bare(navIcon(3)),2.5),()=>hubOpen()]];
+ let opts=[['米粉谱',g(115,68,notebook(),.68,-9),openBook],['换装间',g(21,10,bare(costumePart(0,0)),.93),()=>hubOpen('free','wear')],['花车游行',g(115,70,silkBall(),.89,-10),()=>hubOpen('free','parade')],['街坊剧场',g(116,90,portrait(0,{eyes:'joy',mouth:'big'}),.79),()=>visitCast7()],['放映室',g(115,70,r(-78,-48,156,96,14,'#0c8078',line,7)+p('M-16 -30L33 0L-16 29Z','#ffdf67',line,5)+rep(4,i=>r(i*37-64,-56,20,16,4,'#fffce7',line,4)),1,-6),()=>programM()],['店铺管理',g(55,8,bare(navIcon(3)),2.5),()=>hubOpen()]];
  return '<div class="homeTopW">'+buttonW(navIcon(1)+'开灶备料',quick6,'greenW primaryW')+buttonW('<span>'+textW(oneW('#game .begin'))+'</span><small>粉谱 '+a.pages+' / 12</small>',storyOpen,'orangeW primaryW')+'</div><div class="featuresW">'+opts.map(([name,art,act])=>buttonW(labelW(name,svg(230,145,art)),act,'tileW')).join('')+'</div><div class="footerW"><b>'+titles[rank()]+'</b><span>第 '+saved.day+' 天</span>'+moneyW()+'</div>'
 }
 function stockPadW(){
@@ -135,7 +135,7 @@ function jobPadW(){
   const b=pantry8[kind],s=stock8[kind].scoops;
   return html+paperW(titleW(stock8[kind].name,'<small>锅里还有 '+b.left+' 勺</small>')+subW(s===2?'舀进'+reel8(j.d)+' · 第 '+((j.served8||0)+1)+' / 2 勺':'沿粉面均匀淋一小勺'))+buttonW(ladleIcon8(kind)+(s===2?'舀一勺汤':'淋上'+kind),()=>launch8('ladle',285,320,false),'primaryW greenW')
  }
- if(step?.t==='heat')return html+subW(step.title+'，指针到绿区时点「'+step.act+'」。')+'<div class="heatW '+(upgrade(0)?'easyW':'')+'"><i id="tickW"></i></div>'+buttonW(step.act,finishHeat,'primaryW orangeW');
+ if(step?.t==='heat')return html+subW(step.title+(holdsHeat()?'，到绿区会保温，再点「':'，指针到绿区时点「')+step.act+'」。')+'<div class="heatW '+(upgrade(0)?'easyW':'')+'"><i id="tickW"></i></div>'+buttonW(step.act,finishHeat,'primaryW orangeW');
  if(step?.t==='move')return html+subW('顺着箭头滑动，或点按下方按钮。')+buttonW(step.title+'　'+step.act,()=>methodDone(100),'primaryW greenW swipeW');
  let mix=step?.t==='spice';
  let need=station==='cook'?j.baseItems.filter(n=>!j.basePlaced.includes(n)).join('、'):mix?spice[j.spice]:j.buildLeft[0]?.name;
@@ -215,6 +215,7 @@ function stateW(type){
  return specialPadW(type)
 }
 function layoutStreet(force=false){
+ if(!$("market").hidden)return;
  const now=performance.now();
  if(!force&&now<nextWeb)return;nextWeb=now+36;
  const type=sceneW(),hMode=modal==='method';

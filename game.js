@@ -519,7 +519,7 @@ function playReel(j=null,complete=null){
  const single=!!j;modal='serve-animation';lockScene(true);toastEl.hidden=true;
  const s=reel={j:j||DEMO,single,len:single?TASTE_LEN:SHOW_LEN,elapsed:0,last:-1,start:0,paused:false,complete};
  const panel=document.createElement('section');panel.id='cinema';panel.setAttribute('aria-label',single?'顾客试吃':'桂姨粉铺动画短片');
- panel.innerHTML='<div id="reelArt"></div>'+modeButton7()+'<div class="reel-controls"><button id="moviePause" aria-label="暂停动画" onclick="pauseReel()">Ⅱ</button><button id="movieSound" aria-label="切换动画声音" onclick="soundReel()">'+icon(saved.sound?'sound':'mute')+'</button><button id="movieSkip" onclick="finishReel()">'+(single?'跳过':'回店里')+'</button></div><i id="movieLine"></i>';
+ panel.innerHTML='<div id="reelArt"></div>'+modeButton7()+'<div class="reel-controls"><button id="moviePause" aria-label="暂停动画" onclick="pauseReel()">Ⅱ</button><button id="movieSound" aria-label="切换动画声音" onclick="soundReel()">'+icon(saved.sound?'sound':'mute')+'</button><button id="movieSkip" onclick="finishReel()">'+(single?'跳过':complete?'看打烊':'回店里')+'</button></div><i id="movieLine"></i>';
  app.append(panel);s.panel=panel;s.view=$('reelArt');s.line=$('movieLine');
  paintReel(s);soundStart(s);s.start=performance.now();s.req=requestAnimationFrame(t=>reelTick(t,s))
 }
@@ -551,7 +551,7 @@ function reelTick(t,s){
  if(reel!==s||s.paused)return;
  s.elapsed=Math.max(0,(t-s.start)*.001);
  if(s.elapsed>=s.len){
-  if(s.single){finishReel();return}
+  if(s.single||s.complete){finishReel();return}
   s.elapsed=s.len;paintReel(s);pauseReel();s.finished=true;
   $('moviePause').setAttribute('aria-label','再看一遍');$('moviePause').textContent='↻ 重播';return
  }
@@ -571,7 +571,7 @@ function serveOrder(){
  playReel({guest:j.guest,id:j.d.id,level:j.spiceChoice,score,stars},()=>{
   if(current!==j||j.done)return;
   noteOrder(j,score,stars,total,tip,assembly,cook,pat)
-  Object.assign(j,{done:true,serving:false,status:'done',score,tip});
+  Object.assign(j,{done:true,serving:false,status:'done',score,tip,served:jobs.filter(v=>v.done).length});
   drillResult(j,score,stars,total,assembly,cook,pat)
  })
 }
@@ -587,7 +587,7 @@ function prepOrder(j){
 function progressStep(j){
  let s=j.d.steps.findIndex((v,k)=>!j.doneSteps[k]);
  j.currentRecipeStep=s;
- j.heatStart=mode==='day'&&!j.story&&j.d.steps[s]?.t==='heat'?clock:null;j.rang=false;
+ j.heatStart=j.d.steps[s]?.t==='heat'?clock:null;j.rang=false;
  if(s>j.cookEnd&&j.status==='cook'){
   station=j.status='build';renderMotion='station-enter';toastEl.hidden=true
  }
@@ -759,7 +759,7 @@ function storyOpen(){
  let a=storyRecord(),i=a.chapter;storyMode='story';
  if(a.complete){storyAlbum();return}
  if(i>=3){storyChoice();return}
- if(a.pages===4*(i+1)){storyEndShift();return}
+ if(a.pages===4*(i+1)){if(a.pending===a.pages)finishShift();else storyEndShift();return}
  if(a.pages>4*i){hubOpen('story');return}
  showStoryScene(chapterPlan[i].title,storyTalk[i],[8,4,0][i],()=>hubOpen('story'),'准备开档',i)
 }
@@ -767,7 +767,7 @@ function storyEndShift(){
  let a=storyRecord(),i=a.chapter;if(i>=3||a.pages!==4*i+4)return;
  let four=a.receipts.slice(i*4,i*4+4),income=four.reduce((s,v)=>s+v.total,0),stars=four.reduce((s,v)=>s+v.stars,0);
  showStoryScene('收档　'+(i+1)+' / 3　　收入 ¥'+income+'　 ★ '+stars,closings[i],[8,4,0][i],()=>{
-  a.chapter++;saved.day++;persist();storyOpen()
+  a.chapter++;if(a.settled!==a.pages)saved.day++;persist();storyOpen()
  },i<2?'明早见':'给粉谱取名',i,true)
 }
 function storyChoice(){
@@ -880,10 +880,11 @@ function leg(i,side,a,step,walk){
  let foot=g(swing,ank,flip(r(-27,hi?-35:-19,52,36,8,shoe,line,4)+cut('M-27 -9Q-50 -6 -53 13L-50 22H25V-9L-4 -20Z',shoe,4)+r(-54,13,81,12,5,milk,line,4)+mark('M-28 -6l7 6M-18 -10l7 6',4,line)+e(10,0,7,6,colors[i][2],line,2),walk||side<0?1:-1),1,-lift*.6);
  return g(38*side,222,p(shaft,'none',line,58)+p(shaft,'none',shorts?colors[i][0]:pants,49)+g(0,0,r(-33,-12,66,shorts?ht+8:ht-12,8,pants,line,4)+r(-31,shorts?ht-20:ht-45,62,14,4,'#ffffff32')+(i===2&&outfit()[3]===1?r(-23,36,46,40,4,'#3369a4',line,3):''),1,-step*13)+foot)
 }
-function figure(i,t,walk=false,cheer=true){
+function figure(i,t,walk=false,cheer=true,reach=0){
  let a=sin(t*7),d=walk?a:0,dy=walk?-Math.abs(a)*8:3*sin(t*4),wave=cheer?.5+.5*sin(t*5):0;
  function limb(side){
   let waving=side===1&&cheer,x=side*(waving?123+wave*13:101)+d*side*28,y=waving?33+wave*18:184+7*sin(t*4)-Math.abs(d)*19;
+  if(side===1&&reach){x=mix(x,116,reach);y=mix(y,-55,reach)}
   return arm(i,side*68,98,x,y,side*29)+g(x,y,hand(i,waving?'wave':'grip'),1.09,waving?16*sin(t*9):side*7)
  }
  return e(0,401,121,16,'#54262949')+leg(i,-1,0,d,walk)+leg(i,1,0,-d,walk)+g(0,dy,guest(i,t,{mouth:cheer?'big':'smile',eyes:cheer&&wave>.91?'joy':'open',look:walk?-.85:.2,blink:(t+i*.51)%3.3>3.15},0,sin(t*5)*2,4*sin(t*3))+limb(-1)+limb(1))
@@ -952,13 +953,13 @@ function planDay(){
 function cardMessage(j){return j.closer?'压轴客 · 双倍小费':!visit(j.guest).count?'新街坊':visit(j.guest).badge?['','铜牌熟客','银牌熟客','金牌熟客'][visit(j.guest).badge]:'第 '+(visit(j.guest).count+1)+' 次来店'}
 function noteOrder(j,score,stars,total,tip,assembly,cook,pat){
  let i=j.guest,a=visit(i),first=!a.count,badge=a.badge;
- let bill={total,stars,score,tip,assembly,cook,pat,guest:i,ticket:score>=80?1:0};
+ let bill={total,stars,score,tip,assembly,cook,pat,first,dish:j.d.id,guest:i,ticket:score>=80?1:0};
  j.bill=bill;
  if(mode==='practice')return;
  if(j.story&&storyRecord().pages!==j.story.page-1)return;
  loyal(i,score);saved.street.xp+=score;saved.street.tickets+=bill.ticket;
  j.news=first?people[i]+'加入花车游行！':visit(i).badge>badge?'获得'+['','铜','银','金'][badge+1]+'牌！下次小费增加。':'熟客星　'+starsFor(i);
- if(j.story){let a=storyRecord();a.receipts.push(bill);a.pages++}
+ if(j.story){let a=storyRecord();a.receipts.push(bill);a.pages++;if(a.pages%4===0)a.pending=a.pages}
  saved.cash+=total;saved.stars+=stars;persist()
 }
 function starsFor(i){let a=visit(i);return a.badge===3?'金牌常客':'★'.repeat(a.meter)+'☆'.repeat(3-a.meter)}
@@ -974,7 +975,8 @@ function hubOpen(kind='free',tab='ready',from='home'){
 function hubBack(){
  let h=hub;hub=null;booth=null;fitting=null;hideModal();
  if(h?.from==='pause'){render();pauseGame()}
- else if(h?.from==='report')showReport();
+ else if(h?.from==='report')nightMarket();
+ else if(h?.from==='morning')morningCard(h.kind);
  else home()
 }
 function hubTab(tab){
@@ -984,8 +986,8 @@ function hubTab(tab){
  fitting=null;booth=null;toastEl.hidden=true;
  let tabs=[['ready','开档准备'],['wear','换装间'],['book','熟客册'],['parade','花车游行'],['shop','升级铺'],['game','绣球摊']];
  if(h.from==='pause')tabs=tabs.slice(1,5);
- if(h.from==='report')tabs=tabs.slice(1);
- const html='<div class="plaza"><div class="townnav"><button class="go-back" onclick="hubBack()">‹ '+(h.from==='pause'?'暂停':h.from==='report'?'回日结':'回首页')+'</button>'+tabs.map(([key,title])=>'<button class="tab-'+key+(tab===key?' chosen':'')+'" onclick="hubTab(\''+key+'\')">'+title+'</button>').join('')+'<span>¥ '+saved.cash+'</span></div><div id="plazaBody"></div></div>';
+ if(h.from==='report'||h.from==='morning')tabs=tabs.slice(1);
+ const html='<div class="plaza"><div class="townnav"><button class="go-back" onclick="hubBack()">‹ '+(h.from==='pause'?'暂停':h.from==='report'?'回夜市':h.from==='morning'?'回早市':'回首页')+'</button>'+tabs.map(([key,title])=>'<button class="tab-'+key+(tab===key?' chosen':'')+'" onclick="hubTab(\''+key+'\')">'+title+'</button>').join('')+'<span>¥ '+saved.cash+'</span></div><div id="plazaBody"></div></div>';
  showModal(html,true);overlay.dataset.exit='plaza';
  let box=$('plazaBody');
  if(tab==='ready'){
@@ -1004,10 +1006,7 @@ function openShutters(){
  if(!hub||hub.from!=='home')return;
  let key=hub.kind;hub=null;fitting=null;dayPlan=planDay();startShift(key)
 }
-function raiseDoor9(){
- const door=document.createElement('div');door.className='opening';door.innerHTML='<b>开档喽！</b>';app.append(door);setTimeout(()=>door.remove(),1060);
- beep(780,.16);beep(1130,.29,.12)
-}
+
 function pauseMarch(){hub.paused=!hub.paused;$('paradePause').textContent=hub.paused?'▶ 继续':'Ⅱ 暂停'}
 function paintHub(time){
  let h=hub;if(!h)return;
@@ -1084,19 +1083,15 @@ function finishShift(){
  if(story){
   let a=storyRecord();if(a.pages!==(a.chapter+1)*4)return;
  }
- let bills=story?storyRecord().receipts.slice(-4):jobs.map(j=>j.bill);
+ let bills=story?storyRecord().receipts.slice(-4):jobs.slice().sort((a,b)=>a.served-b.served).map(j=>j.bill);
  let total=k=>bills.reduce((sum,v)=>sum+(v[k]??(k==='tip'?Math.max(0,v.total-recipes[storyList[storyRecord().chapter*4+bills.indexOf(v)].id].price):k==='ticket'?0:v.score)),0);
  report={story,day:saved.day,score:total('score'),total:total('total'),tips:total('tip'),tickets:total('ticket'),n:bills.length,ratings:['pat','cook','assembly'].map(k=>Math.round(total(k)/bills.length))};
- if(!story){saved.day++;persist()}
- dayEarn=dayStars=0;showReport()
+ if(story){let a=storyRecord();if(a.settled===a.pages)return;a.pending=0;a.settled=a.pages}
+ saved.day++;
+ dayEarn=dayStars=0;settleMarket(bills)
 }
-function showReport(){
- let d=report,x=saved.street.xp,level=rank(x),newRank=rank(Math.max(0,x-d.score))!==level;
- let label=newRank?'升级啦！　':'';
- showModal('<div class="daily"><header>第 '+d.day+' 天　·　'+d.n+' 单</header><h1>早市收摊啦！</h1><div class="daily-body"><div>'+svg(300,375,g(145,101,figure(2,1.65),.65))+'<b>平均 '+Math.round(d.score/d.n)+' 分</b></div><section><strong>'+label+'Lv.'+(level+1)+'　'+titles[level]+'　+'+d.score+' 分</strong><div class="meter"><i style="width:'+(level===6?100:x%350/3.5)+'%"></i></div>'+d.ratings.map((q,k)=>'<div class="score-row">'+['招待','火候','配料'][k]+'<span><i style="width:'+q+'%;background:'+['#23b799','#ee7924','#27a7cb'][k]+'"></i></span>'+q+'%</div>').join('')+'<div class="payout"><b>营业额 ¥'+(d.total-d.tips)+'</b><b>小费 ¥'+d.tips+'</b><b>游玩券 × '+d.tickets+'</b></div><p>合计收入 ¥'+d.total+'　·　店里存款 ¥'+saved.cash+'</p></section></div><footer><button class="button teal" onclick="endDialog()">回首页</button> <button class="button gold" onclick="hubOpen(\'free\',\'game\',\'report\')">用券玩接绣球</button> <button class="button next-day" onclick="afterReport()">'+(d.story?'收档看故事':'准备下一天')+' ▶</button></footer></div>',true);
- overlay.dataset.exit='home';beep(659,.2);beep(784,.2,.14);beep(988,.3,.28)
-}
-function afterReport(){let story=report.story;report=null;hideModal();if(story)storyEndShift();else{home();hubOpen('free')}}
+
+function afterReport(){let story=report.story;report=null;hideModal();if(story)storyEndShift();else{home();quick6()}}
 
 
 // 柳江口骑楼，柜台和堂食区使用不同的透视层。
@@ -1145,7 +1140,7 @@ function circularFan(){
  return p('M-17 31L-27 81H26L15 30','#427171','#444244',4)+e(0,0,67,67,'#b6d1c5','#343436',5)+e(0,0,59,59,'#a8baaf','#3c6762',4)+'<g class="vent6">'+rep(3,i=>g(0,0,rim('M-6 3Q-57 -51 4 -53C38 -54 44 -20 9 1Z','#418886',2),1,i*120))+'</g>'+rep(19,i=>g(0,0,mark('M0 0L0 -63',1.6,'#e4eddd'),1,i*360/19))+e(0,0,38,38,'none','#fcfbee',2)+e(0,0,13,13,'#eae7ce','#395758',3)
 }
 function diningRoom(){
- return cache('dining6',()=>{
+ return cache('dining6'+(saved.wallArt||[]).join('-'),()=>{
  let floor=grad('floor6','#584748','#be9580')+r(0,422,1280,314,0,'url(#floor6)');
  let xx=(k,y)=>820+(k-11)*(.55*y-153);
  for(let j=0;j<6;j++){
@@ -1154,7 +1149,7 @@ function diningRoom(){
  }
  let wall=grad('plaster','#d5b389','#fff5cc')+r(0,0,1280,445,0,'url(#plaster)')+r(0,302,1280,137,0,'#50766e')+rep(37,i=>r(i*36,313,32,118,2,'#659789','#416359',2))+r(0,298,1280,17,2,'#83442b','#522d23',3)+r(0,301,1280,3,0,'#ffc47a')+r(0,422,1280,19,2,'#764232',line,3);
  let win=r(664,62,374,229,7,'#713d2a',line,4)+r(673,70,356,210,5,'#e69b53')+svg(1280,720,'<defs><clipPath id="glimpse">'+r(681,76,341,196,1,'white')+'</clipPath></defs><g clip-path="url(#glimpse)">'+g(526,24,menuStage,.535)+p('M760 60L696 280H731L795 60M808 60L742 280H756L822 60M960 60L885 280H925L1000 60','#ffffff3d')+'</g>')+rep(2,i=>r(790+i*114,76,10,197,1,'#7e462c','#4d3023',2))+r(648,273,403,17,3,'#c58149','#542d1c',3)+rep(11,i=>g(697+i*31,0,rim('M-16 62H16V105Q0 121 -16 105Z',i%2?'#e24927':'#f9e5b3',1.9)));
- let deco=adBoard(515,181,153,187,'#b93422','#ffd97c',-5,'一嗦就香','柳州螺蛳粉',0)+adBoard(1128,195,150,180,'#246b64','#fff1bc',4,'卤香锅烧','桂林米粉',1)+g(385,216,circularFan(),.76,-10)+g(1245,150,silkBall(),.85,8)+g(858,52,mark('M0 -80V0',4)+silkBall(),.74);
+ let deco=posterArt(0)+posterArt(1)+g(385,216,circularFan(),.76,-10)+g(1245,150,silkBall(),.85,8)+g(858,52,mark('M0 -80V0',4)+silkBall(),.74);
  let bench=x=>g(x,370,r(-134,-27,268,106,23,'#b02f25','#552a23',5)+r(-124,-17,248,54,13,'#e45432','#8c3528',3)+rep(5,k=>e(k*47-94,9,5,5,'#a42b29'))+r(-131,57,262,31,8,'#ef693d','#642620',4)+r(-123,88,246,22,6,'#6f3822',line,3)+rep(2,i=>r(-114+210*i,104,19,17,5,line))+r(-33,40,66,86,7,'#91998d',line,4)+e(0,122,64,10,'#778183',line,3));
  let hatch=grad('night6','#213d4b','#547984')+p('M0 0H361V365L0 642Z','#1d716e','#343339',5)+p('M0 108L315 176V346L0 566Z','url(#night6)','#183338',10)+rep(9,k=>p('M'+k*42+' 0v132l-42 -11V0Z',k%2?'#e83820':'#ffe8b2','#482628',2))+g(0,20,'<g transform="skewY(11)">'+r(-27,15,369,99,5,'#a33120','#48252a',6)+r(-18,22,352,85,4,'none','#ffd064',4)+word(167,83,'桂 姨 粉 铺',50,'#fff6c0','#80251a',4,'KaiTi,serif')+'</g>')+r(312,155,19,220,3,'#77331c',line,4);
  return floor+wall+win+deco+bench(768)+bench(1112)+hatch
@@ -1233,7 +1228,7 @@ function kitchen6(j){
  let step=j.d.steps[j.currentRecipeStep],holdItems=j.baseItems,task=step.t,pick=task==='pick',heat=task==='heat';
  let rest=jobs.filter(v=>v!==j&&inStation(v,'cook')).sort((a,b)=>(a.heatStart??1e6)-(b.heatStart??1e6));
  let bins=hotRack6(j,holdItems,pick);
- let msg=pick?'拖入锅里　'+holdItems.filter(n=>!j.basePlaced.includes(n)).join('、'):heat?'看准绿色区　'+step.act:step.title+'　'+step.act;
+ let msg=pick?'拖入锅里　'+holdItems.filter(n=>!j.basePlaced.includes(n)).join('、'):heat?(holdsHeat()?'绿区保温　':'看准绿区　')+step.act:step.title+'　'+step.act;
  let stove=heat?'<div class="heatbar '+(upgrade(0)?'easy':'')+'"><i class="needle" style="left:'+heatPosition(j)+'%"></i></div><button class="heatAction gloss6 flame6" onclick="finishHeat()">'+step.act+'</button>':task==='move'?swipePanel(step):'';
  return '<div class="bench-scenery">'+svg(1280,720,kitchenArt(true))+'</div>'+cookingNeighbor(rest[0],0)+(potFor8(j.d.id)&&!rest[1]?rearPot8(j,784,148,.34):cookingNeighbor(rest[1],1))+board6('hotrack6',bins)+renderPot6(j)+'<div class="cmd6">'+msg+'</div>'+stove
 }
@@ -1389,8 +1384,8 @@ function goStation(st){
  selectJob(j.uid)
 }
 function advanceArrival(){
- if(storyMode==='story'||mode!=='day'||arrivals>=goal)return;
- newArrival();beep(787,.18);beep(1052,.16,.13);nextArrival=clock+10.5;
+ if(storyMode==='story'||mode!=='day'||arrivals>=goal||jobs.filter(j=>!j.done).length>=pace().limit)return;
+ newArrival();beep(787,.18);beep(1052,.16,.13);nextArrival=clock+pace().interval;
  if(station==='order'){current=jobs.find(j=>inStation(j,'order'));render()}
  else{nav.innerHTML=tabMarkup();toast('有客人进店了！')}
 }
@@ -1413,7 +1408,7 @@ function writeOrder(){
  const pane=document.createElement('div');pane.className='dictate6';app.append(pane);
  const steps=j.d.steps,guestId=j.guest,line1=people[guestId],name=j.d.name;
  const speech=ask7(j);
- let begin=performance.now(),last=-1,lastTick=-1,delay=j.story?4.5:3.15,rate=visit(guestId).badge?.29:.44;
+ let begin=performance.now(),last=-1,lastTick=-1,delay=Math.max(j.story?6:pace().talk,read7(speech).length*.17),rate=j.story?tempos[0].step:pace().step;
  let paused=false,at=0;
  const backdrop=grad('back6','#fae4b0','#fafffb')+r(0,0,1280,730,0,'url(#back6)')+opacity(.27,g(-117,-71,diningRoom(),1.2))+rim('M0 460H1280V728H0Z','#14786d',5)+r(0,465,1280,146,0,'#74d2ac')+r(0,612,1280,17,0,'#22564d')+r(0,627,1280,14,0,'#e6ad4a');
  pane.innerHTML=svg(1280,720,backdrop+'<g id="speaking6"></g>')+'<div id="sheet6"></div><span class="little7">'+people[guestId]+'　·　'+speech7[guestId][0]+'</span>'+modeButton7()+'<button class="oval6 hold7" aria-pressed="false">停一下</button><button class="oval6 skip6" aria-label="跳过点单动画">快记 »</button>';
@@ -1432,18 +1427,21 @@ function writeOrder(){
  function tick(now){
   if(ended)return;
   let t=Math.max(0,((paused?at:now)-begin)*.001),idx=Math.min(steps.length-1,Math.floor((t-delay)/rate));
-  if(t>=delay+steps.length*rate+.2){end();return}
+  if(t>=delay+steps.length*rate+.85){
+   if(!pace().hold&&!j.story){end();return}
+   const ok=pane.querySelector('.skip6');if(!ok.classList.contains('written')){ok.textContent='记好了';ok.setAttribute('aria-label','记好了');ok.classList.add('written')}
+  }
   requestAnimationFrame(tick);
   let stamp=Math.floor(t*25)+'-'+plain7();if(lastTick===stamp)return;lastTick=stamp;
   let n=idx<0?-1:idx,a=steps[n],svgItems='',words=read7(speech);
   if(last!==n||!$('sheet6').firstChild){$('sheet6').innerHTML=fullSlip(j,n+1);last=n;beep(520+60*(n%4),.12)}
-  let h=idx<0?0:Math.sin(Math.PI*((t-delay)/rate%1));
+  let written=t>=delay+steps.length*rate, h=idx<0||written?0:Math.sin(Math.PI*((t-delay)/rate%1));
   if(n>=0){
    let items=a.t==='spice'?[spice[j.spice]]:a.items||[];
    let graphic=items.length?items.map((v,k)=>g(-48+(k-(items.length-1)/2)*93,-53,bare(servingIcon(v)),.95)).join(''):g(-32,-54,bare(navIcon(a.t==='heat'?1:2)),1.29);
    svgItems=g(386,188,r(-165,-85,330,150,56,'white',line,5)+p('M143 9l74 32l-59 -5','white',line,5)+p('M126 -5l36 27l-19 21Z','white')+graphic+word(0,42,a.t==='spice'?spice[j.spice]:a.title,26,line),.97+.055*h,-4);
   }else svgItems=g(315,151,caption7(guestId,speech,536),.93+.07*pop(t,0,.27),-2);
-  let x=391+(n<0?2:14)*sin(t*32),y=534+(n<0?-32:6*sin(t*18));
+  let x=391+(n<0||written?2:14)*sin(t*32),y=534+(n<0||written?-32:6*sin(t*18));
   let hero=g(172,431,guest(2,t,{look:n<0?1:-.1,angle:1,down:n<0?0:1,blink:t%3.2>3.06},0,6*sin(t*5),n<0?-2:9),1.44)+arm(2,264,559,x,y,56)+g(412,549,r(-78,-49,156,110,6,'white',line,4)+rep(5,k=>r(-76,k*20-38,152,10,1,'#fac7bb'))+rep(n+1,k=>mark('M-58 '+(k*13-31)+'q21 7 42 0',2)),.9,18)+g(x,y,cut('M-10 -111H9V-12L0 12L-10 -12Z','#f6b333',3)+r(-11,-115,22,20,3,'#ee605a',line,3)+g(4,-30,hand(2),1.15),1,-37);
   let visitor=g(792,237,speakActor7(guestId,t,words,delay-.26,n,h),guestId===4?1.43:1.52);
   $('speaking6').innerHTML=visitor+r(0,589,1280,145,0,'#13665c')+r(0,626,1280,14,0,'#efab49')+r(0,457,1280,162,0,'#66c49c','#264741',4)+r(0,592,1280,23,0,'#20695f')+g(1008,416,jar6(),.81)+hero+svgItems+shadowTitle(759,526,line1+' · '+name,36)+word(754,575,cardMessage(j)+'　'+starsFor(guestId),23,'#265547')
@@ -1454,7 +1452,7 @@ function drillResult(j,score,stars,total,assembly,cook,pat){
  let last=jobs.every(v=>v.done)&&arrivals>=goal;
  let marks=['等候','火候','加料'].map((label,k)=>'<div class="grade6"><b>'+label+'</b><span>'+[pat,cook,assembly][k]+'%</span></div>').join('');
  let line1=j.story?j.story.after:j.news||'练习不计收入';
- let act=mode==='practice'?'<button class="oval6" onclick="startPractice('+j.d.id+')">再练一碗</button> <button class="oval6" onclick="hideModal();home()">回店里</button>':'<button class="oval6 continue6" onclick="nextOrder()">'+(last?'查看日结':'继续下一张')+' ▶</button>';
+ let act=mode==='practice'?'<button class="oval6" onclick="startPractice('+j.d.id+')">再练一碗</button> <button class="oval6" onclick="hideModal();home()">回店里</button>':'<button class="oval6 continue6" onclick="nextOrder()">'+(last?'打烊结账':'继续下一张')+' ▶</button>';
  showModal('<div class="reaction6">'+svg(1280,720,diningRoom()+g(410,310,dinerKid(j.guest,1.1,1,{wave:score>80,happy:score>=90,disappointed:score<70}),1.48)+g(0,418,wood)+g(0,652,trimCounter)+g(182,390,bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice)),.92))+'<div class="aside7"><small style="background:'+speech7[j.guest][6]+'">'+(plain7()?'普通话':region7(j.guest))+'</small>'+read7(verdict7(j))+'</div><div class="rating6"><h1>'+people[j.guest]+' · '+j.d.name+' · '+score+' 分</h1><strong>'+('★'.repeat(stars)+'☆'.repeat(5-stars))+'</strong><div>'+marks+'</div><b>'+(mode==='practice'?'练习完成':'小费 ¥'+j.tip+'　共收 ¥'+total+(j.bill.ticket?'　游玩券 +1':''))+'</b><p>'+line1+'</p>'+act+'</div></div>',true);
  overlay.dataset.exit='order'
 }
@@ -1472,7 +1470,7 @@ function renderHome(){
  const wall=grad('dawn6','#f7951d','#ffec7b')+r(0,0,1280,800,0,'url(#dawn6)')+opacity(.49,rays(638,383,1,'#fffcbd'))+g(0,0,rep(20,i=>g(64*i,-18,rim('M0 0H64V79Q32 116 0 79Z',i%2?'#fff5d8':'#e94521',3))))+g(77,75,mark('M0 0V72',5)+g(0,81,silkBall(),1.08))+g(1195,84,mark('M0 0V70',5)+g(0,75,silkBall(),1.11));
  let side=(i,x,y,side)=>g(x,y,'<g id="homeStar'+i+'"></g>',1.39,side*6);
  let art=wall+side(2,170,410,1)+side(8,1114,422,-1)+g(0,581,wood)+g(0,699,trimCounter)+g(5,519,toolRack,.59)+g(1282,519,flip(toolRack),.59)+g(325,293,dish(0),1.37)+shopLogo()+bright(357,417,1,-15)+bright(935,574,.8,5);
- area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="quick6 gloss6" onclick="quick6()">开灶备料</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="playReel()">▶ 看短片</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
+ area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="quick6 gloss6" onclick="quick6()">开灶备料</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="programM()">▶ 放映室</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
  animateTitle7(performance.now(),true)
 }
 let lastTitle7=-1;
@@ -2172,7 +2170,7 @@ window.addEventListener('blur',stopGrab8)
 
 // 清晨后厨没有顾客或粉单。分灶计时，起锅后才交给营业流程。
 let dawn9=null;
-function startShift(kind='free'){
+function prepShift(kind='free'){
  cancel8();hideModal();storyMode=kind;mode='prep';station='prep';jobs=[];current=null;clock=0;
  goal=kind==='story'?4:5;arrivals=0;dayEarn=dayStars=0;nextArrival=Infinity;
  let a=storyRecord(),story=kind==='story';
@@ -2193,7 +2191,7 @@ function openDay9(){
  if(mode!=='prep'||!dawn9||modal||grab8||action8||ready9()!==dawn9.keys.length)return;
  dawn9=null;toastEl.hidden=true;mode='day';station='order';clock=0;
  arrivals=storyMode==='story'?storyRecord().pages%4:0;
- newArrival();nextArrival=3.6;render();raiseDoor9()
+ newArrival();nextArrival=pace().interval;render();if(arrivals===1)shopMovie(false)
 }
 function stovePos9(i){
  const n=dawn9.keys.length,span=n===1?678:n===2?577:1240/n,z=Math.min(.733,span/709);
@@ -2323,9 +2321,12 @@ function showModal(contents,wide){stopGrab8();resetSlip();clearDrag();overlay.da
 function clockLabel(){let n=Math.max(0,150-Math.floor(clock));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function home(){cancel8();dawn9=null;dayEarn=dayStars=0;toastEl.hidden=true;storyMode='free';mode='home';current=null;station='order';renderHome()}
 function statusLabel(j){let text=badge8(j);if(text)return text;return j.status==='wait'?'待接单':j.status==='cook'?'煮粉中':j.status==='build'?'拌粉中':j.status==='serve'?'等出餐':'已出餐'}
+function holdsHeat(j=current){return pace().hold||j?.story||mode==='practice'}
 function heatPosition(j=current){
- if(!j||j.heatStart==null)return 50+46*Math.sin(clock*1.6);
- return Math.min(99,2+(clock-j.heatStart)*9)
+ if(!j||j.heatStart==null)return 50;
+ let elapsed=clock-j.heatStart;
+ if(holdsHeat(j))return Math.min(52,2+elapsed*10);
+ return Math.min(99,2+elapsed*pace().heat)
 }
 function updateStoves(){
  for(let j of jobs){
@@ -2333,7 +2334,7 @@ function updateStoves(){
   let gauge=document.querySelector('[data-heat="'+j.uid+'"]');if(gauge)gauge.value=heatPosition(j);let q=document.querySelector('[data-uid="'+j.uid+'"]'),x=heatPosition(j),ready=x>=(upgrade(0)?33:37),burnt=x>(upgrade(0)?70:66);
   if(!q)continue;
   q.style.setProperty('--flame',x+'%');q.classList.toggle('ready-pot',ready);q.classList.toggle('late-pot',burnt);
-  q.querySelector('.qstatus').textContent=burnt?'过火':ready?'起锅！':'加热中';
+  q.querySelector('.qstatus').textContent=burnt?'过火':ready?(holdsHeat(j)?'保温中':'起锅！'):'加热中';
   if(ready&&!j.rang){j.rang=true;beep(1046,.16);beep(1318,.16,.1);if(j!==current)toast(people[j.guest]+'的'+j.d.name+'，快起锅！')}
  }
 }
@@ -2371,7 +2372,7 @@ function endDrag(ev){
 function nextOrder(){
  hideModal();if(mode==='practice'){home();return}
  if(jobs.every(j=>j.done)&&arrivals>=goal){finishShift();return}
- if(!jobs.some(j=>!j.done)&&arrivals<goal){newArrival();nextArrival=clock+10.5}
+ if(!jobs.some(j=>!j.done)&&arrivals<goal){newArrival();nextArrival=clock+pace().interval}
  current=jobs.find(j=>!j.done&&j.heatStart!=null)||jobs.find(j=>!j.done)||null;if(current)station=current.status==='wait'?'order':current.status;render()
 }
 function toggleSound(){saved.sound=!saved.sound;persist();if(!modal)render();beep(600,.08)}
@@ -2379,7 +2380,7 @@ function openBook(){let cards=recipes.map(d=>'<button class="menu-card '+(memory
 function showRecipe(id){let d=recipes[id],flow=d.steps.map(s=>s.t==='spice'?spice[1]:s.title).join(' → ');showModal('<button class="modal-close" onclick="openBook()">×</button><h1>'+d.city+' · '+d.name+'</h1><div style="width:260px;margin:auto">'+bowl(id,[],true,0)+'</div><p style="text-align:left">'+d.note+'</p>'+desc8(d)+memoryNote(id)+'<p style="text-align:left"><b>游戏工序 · </b>'+flow+'</p><p><a target="_blank" rel="noreferrer" href="'+d.url+'">'+d.src+' ↗</a></p>'+(mode==='day'?'':'<button class="button gold" onclick="startPractice('+id+')">自由练这碗</button>')+' <button class="button" onclick="openBook()">返回粉谱</button>')}
 function openShop(){let body='<button class="modal-close" onclick="endDialog()">×</button><h1>粉铺小升级 · ¥'+saved.cash+'</h1><p>添件顺手的家伙什，忙起来更有底气。</p>'+upgrades.map((x,i)=>'<div style="display:flex;align-items:center;justify-content:space-between;border-top:2px dashed #bf9468;padding:13px 0"><span style="text-align:left">'+x[0]+'<br><small>'+x[1]+'</small></span><button class="button gold" '+(upgrade(i)||saved.cash<x[2]?'disabled':'')+' onclick="buyUpgrade('+i+')">'+(upgrade(i)?'已经买下':'¥'+x[2]+' 添置')+'</button></div>').join('');showModal(body)}
 function buyUpgrade(i){if(upgrade(i)||saved.cash<upgrades[i][2])return;saved.cash-=upgrades[i][2];saved.upgrades.push(i);persist();openShop();beep(810,.12)}
-function pauseGame(){if(mode==='prep'){pause9();return}if(current&&current.serving)return;showModal('<button class="modal-close" onclick="endDialog()">×</button><h1>歇口气</h1>'+modeButton7()+'<p style="text-align:left">点客人头顶的气泡。食材可以点按或拖放。上方小票可以拖动换位，点票切换订单。营业前分锅备好汤卤，整班从各自锅里舀取。粉下锅，火候到绿区再起锅。按票加料，拖汤勺或点一下浇汤，再选辣度。最后把右边的粉单拖到票夹出餐。</p><p>'+(storyMode==='story'?'已完成的粉单自动保存。回店后，这一碗从接单开始。':'暂停时火候和耐心都会停止。自由营业提前回店会清空未完成的粉单，已收的餐费保留。')+'</p><button class="button gold" onclick="hideModal()">继续做粉</button> <button class="button teal" onclick="hubOpen(storyMode,&quot;wear&quot;,&quot;pause&quot;)">换装间</button> '+(mode==='practice'?'<button class="button" onclick="hideModal();home()">结束练习</button>':storyMode==='story'?'<button class="button" onclick="hideModal();home()">保存并回店</button>':'<button class="button" onclick="hideModal();home()">收起未完粉单</button>')+'')}
+function pauseGame(){if(mode==='prep'){pause9();return}if(current&&current.serving)return;showModal('<button class="modal-close" onclick="endDialog()">×</button><h1>歇口气</h1>'+modeButton7()+'<p style="text-align:left">点客人头顶的气泡。食材可以点按或拖放。上方小票可以拖动换位，点票切换订单。营业前分锅备好汤卤，整班从各自锅里舀取。粉下锅，火候到绿区再起锅。悠闲、剧情和练习会自动保温。按票加料，拖汤勺或点一下浇汤，再选辣度。最后把右边的粉单拖到票夹出餐。</p><p>'+(storyMode==='story'?'已完成的粉单自动保存。回店后，这一碗从接单开始。':'暂停时火候和耐心都会停止。自由营业提前回店会清空未完成的粉单，已收的餐费保留。')+'</p><button class="button gold" onclick="hideModal()">继续做粉</button> <button class="button teal" onclick="hubOpen(storyMode,&quot;wear&quot;,&quot;pause&quot;)">换装间</button> '+(mode==='practice'?'<button class="button" onclick="hideModal();home()">结束练习</button>':storyMode==='story'?'<button class="button" onclick="hideModal();home()">保存并回店</button>':'<button class="button" onclick="hideModal();home()">收起未完粉单</button>')+'')}
 function escapeModal(e){if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'&&modal==='dialog')endDialog()}addEventListener('keydown',escapeModal);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='home'&&!modal)pauseGame()});
 function frame(now){
@@ -2390,8 +2391,8 @@ function frame(now){
  else if((mode==='day'||mode==='practice')&&!modal){
   clock+=dt;process8();
   if(mode==='day'){
-   if(storyMode!=='story'&&!drag&&!slipDrag&&!action8&&clock>=nextArrival&&arrivals<goal)advanceArrival();
-   jobs.forEach(j=>{if(!j.done&&!(j.story&&j.status==="wait"))j.pat=Math.max(0,j.pat-dt*(j.status==='wait'?.85:.35)*(upgrade(1)?.72:1))});
+   if(storyMode!=='story'&&!drag&&!slipDrag&&!action8&&clock>=nextArrival&&arrivals<goal&&jobs.filter(j=>!j.done).length<pace().limit)advanceArrival();
+   jobs.forEach(j=>{if(!j.done&&!j.story&&clock-j.arrived>pace().grace)j.pat=Math.max(0,j.pat-dt*(j.status==='wait'?.85:.35)*(upgrade(1)?.72:1)*pace().drain*decorPatience())});
   }
   updateStoves();let n=document.querySelector('.needle');if(n)n.style.left=heatPosition()+'%';
   let bar=document.querySelector('.daybar');if(bar&&mode==='day')bar.style.width=Math.max(0,100-clock/150*100)+'%';let cv=document.querySelector('.clock-value');if(cv&&mode==='day')cv.textContent=clockLabel();jobs.forEach(j=>{let q=document.querySelector('.qcard[data-uid="'+j.uid+'"] .pat-value');if(q)q.textContent=Math.ceil(j.pat);if(current&&current.uid===j.uid){let t=document.querySelector('#header .ticket-pat');if(t)t.textContent=Math.ceil(j.pat)}});
