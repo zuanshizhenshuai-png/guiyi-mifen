@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153c3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="桂姨米粉铺">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="在广西老街开一间米粉铺。天亮分锅熬汤，接单、煮粉、加料，用不锈钢盆端出十二种家乡味。">
+<title>桂姨米粉铺 · 广西米粉街</title>
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./street.css">
+</head>
+<body>
+<div id="street">
+ <div id="mast"><button id="homeTool" aria-label="帮助与设置"></button><div id="location">桂姨米粉铺</div><div id="quickTools"><button id="soundTool" aria-label="切换音效"></button><button id="fullTool" aria-label="全屏显示"></button></div></div>
+ <div id="viewport">
+  <main id="game"><header id="header"></header><div id="workarea"></div><nav class="station-nav" id="nav"></nav><div class="overlay" id="overlay" hidden></div><div class="toast" id="toast" hidden></div></main>
+ </div>
+ <div id="pad"><div id="actions"></div></div>
+ <div id="webFeedback" role="status" aria-live="polite"></div>
+</div>
+<dialog id="settings"><form method="dialog"><button class="closeW" aria-label="关闭帮助">×</button></form>
+<h2>桂姨米粉铺</h2>
+<p>开门前点选一口锅，按亮起的碟子下料。汤滚了转文火，再去照看另一口锅。</p>
+<p>客人进店后点单。食材可以点按或拖进锅，火候到绿区时起锅。按小票依次加料、舀汤和调辣，最后夹单出餐。</p>
+<p>竖屏用下方操作台，横屏可以看完整柜台。两种方向随时切换。在浏览器菜单里选择「添加到主屏幕」，下次可以从桌面进入。</p>
+<h3>存档</h3><p id="saveNote"></p>
+<button id="resumeW" class="pillW greenW">回到粉铺</button>
+</dialog>
+<noscript>请开启 JavaScript 来经营桂姨米粉铺。</noscript>
+<script src="./game.js"></script><script src="./street.js"></script>
+</body>
+</html>
