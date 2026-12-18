@@ -81,12 +81,12 @@ function morningCard(kind){
  '<div class="m-paces">'+tempos.map((v,i)=>mButton(v.name,'setTempo('+i+')','tempo')).join('')+'</div><p class="m-tip" id="tempoNote"></p>';
  pageMarket('morning','<div class="marketGrid"><div class="m-illustration">'+svg(660,720,'<g id="visitorArt"></g>')+
   '<div class="m-ribbon">'+(fresh?'新街坊报到':'街坊又来了')+'</div><strong class="m-guest">'+people[client]+' · '+recipes[first.id].name+'</strong></div>'+
-  '<section class="m-book"><div class="m-kicker">第 '+saved.day+' 天　·　'+(story?'故事早市':'自由营业')+'　·　'+plan.length+' 碗</div><h1>早安，米粉街！</h1>'+
-  '<div class="m-task"><b>今日约定　'+mission[0]+'</b><span>'+mission[1]+'，收档多领 1 张游玩券</span></div>'+paceControls+
+  '<section class="m-book"><div class="m-kicker">第 '+saved.day+' 天　·　'+(story?'故事早市':lengthsF[scheduleF()])+'　·　'+plan.length+' 碗'+(story?'':mButton('换菜单','menuChoiceF()','blue pickMenuF'))+'</div><h1>早安，米粉街！</h1>'+
+  '<div class="m-task"><b>今日约定　'+mission[0]+'</b><span>'+mission[1]+'，收档多领 1 张游玩券</span></div>'+paceControls+(story?'':optF())+
   '<div class="m-line">'+mButton('布置店面','wallShop()','blue')+mButton('换装','mBrowse(&quot;wear&quot;,&quot;morning&quot;)','blue')+mButton('升级铺','mBrowse(&quot;shop&quot;,&quot;morning&quot;)','blue')+'</div>'+
   '<div class="m-line">'+mButton('回首页','report=null;exitMarket();home()','dark')+mButton('开始备料','beginMarket()','green big beginPrep')+'</div></section></div>');
  eventState.kind=kind;
- if(!story)setTempo(saved.tempo||0,false);
+ if(!story){setTempo(saved.tempo||0,false);plateModeF(plateF(),true)}
  let bg=grad('sun10','#ff8a25','#ffe787')+r(0,0,660,720,0,'url(#sun10)')+opacity(.46,rays(330,365,.96,'#fff4ae'))+g(0,549,wood)+g(0,691,trimCounter);
  runMarket(t=>{
   let bounce=pop(t,0,.63);
@@ -208,7 +208,8 @@ function settleMarket(bills){
  d.xp=saved.street.xp;d.extra=done?1:0;
  saved.shifts=(saved.shifts||0)+1;
  d.stamp=saved.shifts;d.wage=d.stamp%3===0?60:0;
- saved.street.tickets+=d.extra;saved.cash+=d.wage;d.bank=saved.cash;
+ d.feast=!d.story&&scheduleF()===2&&bills.every(v=>v.score>=90)&&bills.filter(v=>v.fly>0).length>=3?30:0;
+ saved.street.tickets+=d.extra;saved.cash+=d.wage+d.feast;d.bank=saved.cash;
  saved.lastMarket=JSON.parse(JSON.stringify(d));persist();shopMovie(true)
 }
 function showReport(replay=false){
@@ -240,7 +241,7 @@ function paintReport(t){
   let n=Math.round(d.ratings[i]*ease(a,.15+i*.82,1+i*.82));el.querySelector('i').style.width=n+'%';el.querySelector('strong').textContent=n+'%'
  });
  [...market.querySelectorAll('.countM strong')].forEach((el,i)=>el.textContent=(i===2?'× ':'¥ ')+Math.round([d.total-d.tips,d.tips,d.tickets+d.extra][i]*ease(a,2.7+i*.37,3.63+i*.37)));
- $('earnings').textContent=a<3.5?'正在核对小票…':'今日收入 ¥'+Math.round((d.total+d.wage)*ease(a,3.52,4.5))+(d.wage?'（含工钱 ¥60）':'')+'　存款 ¥'+d.bank;
+ $('earnings').textContent=a<3.5?'正在核对小票…':'今日收入 ¥'+Math.round((d.total+d.wage+(d.feast||0))*ease(a,3.52,4.5))+(d.wage?' 含工钱 ¥60':'')+(d.feast?' 宴赏 ¥30':'')+'　存款 ¥'+d.bank;
  $('rankNotice').textContent=a<5?'辛苦啦，小满！':s.promoted?'升级啦！'+titles[lv]:'今天也辛苦啦！';
  $('mRank').innerHTML='<b>Lv.'+(lv+1)+'　'+titles[lv]+'　+'+Math.max(0,xp-d.xp+d.score)+' 分</b><div><i style="width:'+(lv===6?100:xp%350/3.5)+'%"></i></div>';
  if(!s.replay)mSound(a,[[.18,440],[.91,659],[1.74,784],[2.6,880],[2.92,0],[3.22,0],[3.5,0],[3.8,0],[4.1,0],[4.45,1047],[5.22,659],[5.44,784],[5.65,988],[5.88,1318,.26]]);

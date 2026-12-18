@@ -388,7 +388,7 @@ function taste(t,j=DEMO){
  let body=g(xe,ye,torso(i),z)+g(hx,hy,portrait(i,pose),z,ha);
  let sleeve=g(leftX,leftY,arm(i,0,0,(handx-leftX)/z,(handy-leftY)/z,-44),z)+g(rightX,rightY,arm(i,0,0,(rx-rightX)/z,(ry-rightY)/z,46),z);
  let table=g(0,500,wood)+g(0,758,trimCounter)+g(1042,384,toolRack,.8);
- let bowlLayer=g(bx-230*bz,by-120*bz,dish(id,j.level),bz);
+ let bowlLayer=g(bx-230*bz,by-120*bz,j.plated||dish(id,j.level),bz);
  let steamLayer=cold?'':opacity(1-.62*slurp,steam(bx+12,by-35,t,.93,5));
  let up=norm(t,1.66,2.47),bend=Math.min(1,Math.max(0,(by-ay)/155)),tug=norm(t,2.95,3.9),noodles='';
  if(t>1.59&&t<3.94){
@@ -566,9 +566,9 @@ addEventListener('keydown',ev=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&reel&&!reel.paused)pauseReel()});
 function serveOrder(){
  if(modal||!current||current.status!=='serve'||current.serving)return;
- let j=current,pat=mode==='practice'?100:Math.max(0,Math.ceil(j.pat)),assembly=Math.max(10,100-j.mistakes*18),cook=Math.round((j.qualityCook+j.qualityMethod)/2),score=Math.max(0,Math.round(100-(100-assembly*.42-cook*.36-pat*.22)*(j.closer?1.45:1))),stars=Math.max(1,Math.min(5,Math.round(score/20))),tip=(Math.round(score/22)+(upgrade(2)?2:0)+visit(j.guest).badge)*(j.closer?2:1),total=j.d.price+tip;
+ let j=current,pat=mode==='practice'?100:Math.max(0,Math.ceil(j.pat)),assembly=Math.max(10,100-j.mistakes*18),cook=Math.round((j.qualityCook+j.qualityMethod)/2),score=Math.max(0,Math.round(100-(100-assembly*.42-cook*.36-pat*.22)*(j.closer?1.45:1))),stars=Math.max(1,Math.min(5,Math.round(score/20))),tip=(Math.round(score/22)+(upgrade(2)?2:0)+visit(j.guest).badge)*(j.closer?2:1)+(j.bonus||0)+(j.sliceF===7?3:0),total=j.d.price+tip;
  j.serving=true;
- playReel({guest:j.guest,id:j.d.id,level:j.spiceChoice,score,stars},()=>{
+ playReel({guest:j.guest,id:j.d.id,level:j.spiceChoice,score,stars,plated:j.flavor?bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice,'',j.scatter||{})):null},()=>{
   if(current!==j||j.done)return;
   noteOrder(j,score,stars,total,tip,assembly,cook,pat)
   Object.assign(j,{done:true,serving:false,status:'done',score,tip,served:jobs.filter(v=>v.done).length});
@@ -578,7 +578,7 @@ function serveOrder(){
 
 
 function roomMarkup(){return '<div id="room">'+shopRoom(590)+'</div>'}
-function bowlContents(j){return j.basePlaced.concat(j.placed.map(x=>x.name))}
+function bowlContents(j){return j.basePlaced.concat(j.placed.map(x=>x.name),j.flavor?[j.flavor]:[])}
 function prepOrder(j){
  let steps=j.d.steps,last=steps.findLastIndex(s=>(s.t==='heat'||s.t==='move')&&!s.title.includes('拌'));
  j.cookEnd=last;j.buildLeft=j.buildLeft.filter(x=>x.step>last);
@@ -670,7 +670,7 @@ function methodDone(q){
 function chooseSpice(level){
  let j=current;if(!j||j.status!=='build'||j.d.steps[j.currentRecipeStep].t!=='spice')return;
  j.spiceDone=true;j.spiceChoice=level;if(level!==j.spice)j.mistakes++;
- j.doneSteps[j.currentRecipeStep]=true;j.status='serve';j.currentRecipeStep=-1;station='serve';metalTap();renderMotion='station-enter';toastEl.hidden=true;render()
+ j.doneSteps[j.currentRecipeStep]=true;j.status='serve';j.currentRecipeStep=-1;station='serve';metalTap();renderMotion='station-enter';toastEl.hidden=true;render();tryBonusF(j)
 }
 function endDialog(){
  if(modal!=='dialog')return;
@@ -945,15 +945,15 @@ function setupStreet(){
 function rank(xp=saved.street.xp){return Math.min(titles.length-1,Math.floor(xp/350))}
 function crowd(){return locals.filter(i=>visit(i).count)}
 function regulars(){return locals.filter((i,n)=>n<rank()+5||visit(i).count)}
-function planDay(){
+function planDay(slot=scheduleF()){
  let pool=regulars(),n=pool.length,shift=(saved.day-1)*2,ids=Array.from({length:5},(_,k)=>pool[(k+shift)%n]);
  let newcomer=pool.find(i=>!visit(i).count);if(newcomer!==undefined){let k=ids.indexOf(newcomer);if(k>0)[ids[0],ids[k]]=[ids[k],ids[0]];else ids[0]=newcomer}
- return ids.map((id,k)=>({guest:id,id:k===0||k===4?favorites[id]:(saved.day*3+k*5)%12,spice:(id+2)%3}))
+ return menuF(ids.map((id,k)=>({guest:id,id:k===0||k===4?favorites[id]:(saved.day*3+k*5)%12,spice:(id+2)%3})),slot)
 }
 function cardMessage(j){return j.closer?'压轴客 · 双倍小费':!visit(j.guest).count?'新街坊':visit(j.guest).badge?['','铜牌熟客','银牌熟客','金牌熟客'][visit(j.guest).badge]:'第 '+(visit(j.guest).count+1)+' 次来店'}
 function noteOrder(j,score,stars,total,tip,assembly,cook,pat){
  let i=j.guest,a=visit(i),first=!a.count,badge=a.badge;
- let bill={total,stars,score,tip,assembly,cook,pat,first,dish:j.d.id,guest:i,ticket:score>=80?1:0};
+ let bill={total,stars,score,tip,assembly,cook,pat,first,fly:j.bonus||0,dish:j.d.id,guest:i,ticket:score>=80?1:0};
  j.bill=bill;
  if(mode==='practice')return;
  if(j.story&&storyRecord().pages!==j.story.page-1)return;
@@ -991,8 +991,8 @@ function hubTab(tab){
  showModal(html,true);overlay.dataset.exit='plaza';
  let box=$('plazaBody');
  if(tab==='ready'){
-  let slot=a.pages%4,first=story?storyTicket(slot):planDay()[0],name=story?chapterPlan[a.chapter].name:'老街早市',rnk=rank(),next=locals[rnk+5];
-  let info=story?(4-slot)+' 碗故事单　·　按次序来店':'5 碗粉　·　压轴客评分更严';
+  let slot=a.pages%4,first=story?storyTicket(slot):planDay()[0],name=story?chapterPlan[a.chapter].name:lengthsF[scheduleF()],rnk=rank(),next=locals[rnk+5];
+  let info=story?(4-slot)+' 碗故事单　·　按次序来店':planDay().length+' 碗粉　·　压轴客评分更严';
   box.innerHTML='<div class="vista">'+svg(1280,705,streetBack()+g(279,202,figure(2,1.22),1.02)+g(303,654,r(-195,-38,390,72,17,'#00796c',line,5)+word(0,10,'店员　小满',32,milk)))+'</div><div class="prep-board"><div class="day-title">第 '+saved.day+' 天　'+name+'</div><div class="xp">Lv.'+(rnk+1)+'　'+titles[rnk]+'<small>'+(rnk===6?'最高等级':st.xp%350+' / 350 分')+'</small></div><div class="meter"><i style="width:'+(rnk===6?100:st.xp%350/3.5)+'%"></i></div><div class="morning">'+(next!==undefined?'升到下一级，'+people[next]+'会来光顾自由营业。':'所有街坊都能来店。')+'</div><div class="preview-customer">'+face(first.guest,true)+'<div><small>第一位客人　·　'+cardMessage(first)+'</small><strong>'+people[first.guest]+'　'+recipes[first.id].name+'</strong>'+info+'</div></div><div class="plaza-buttons"><button class="button teal" onclick="hubTab(\'wear\')">给小满换装</button><button class="button gold" onclick="hubTab(\'parade\')">看游行</button><button class="button start-day" onclick="openShutters()">'+(story&&slot?'继续营业':'开灶备料')+' ▶</button></div></div>'
  }else if(tab==='wear'){fitting=st.wear.slice();drawCloset()}
  else if(tab==='book')customerBook(crowd()[0]??0);
@@ -1230,7 +1230,7 @@ function kitchen6(j){
  let bins=hotRack6(j,holdItems,pick);
  let msg=pick?'拖入锅里　'+holdItems.filter(n=>!j.basePlaced.includes(n)).join('、'):heat?(holdsHeat()?'绿区保温　':'看准绿区　')+step.act:step.title+'　'+step.act;
  let stove=heat?'<div class="heatbar '+(upgrade(0)?'easy':'')+'"><i class="needle" style="left:'+heatPosition(j)+'%"></i></div><button class="heatAction gloss6 flame6" onclick="finishHeat()">'+step.act+'</button>':task==='move'?swipePanel(step):'';
- return '<div class="bench-scenery">'+svg(1280,720,kitchenArt(true))+'</div>'+cookingNeighbor(rest[0],0)+(potFor8(j.d.id)&&!rest[1]?rearPot8(j,784,148,.34):cookingNeighbor(rest[1],1))+board6('hotrack6',bins)+renderPot6(j)+'<div class="cmd6">'+msg+'</div>'+stove
+ return '<div class="bench-scenery">'+svg(1280,720,kitchenArt(true))+'</div>'+cookingNeighbor(rest[0],0)+(potFor8(j.d.id)&&!rest[1]?rearPot8(j,784,148,.34):cookingNeighbor(rest[1],1))+(choppingF(j)?'<div class="chopStationF">'+cutArtF(j)+'</div>':board6('hotrack6',bins))+renderPot6(j)+'<div class="cmd6">'+msg+'</div>'+stove
 }
 function dress6(j){
  let step=j.d.steps[j.currentRecipeStep],done=j.status==='serve',mix=step?.t==='move',last=j.lastDrop||'';j.lastDrop='';
@@ -1451,7 +1451,7 @@ function writeOrder(){
 function drillResult(j,score,stars,total,assembly,cook,pat){
  let last=jobs.every(v=>v.done)&&arrivals>=goal;
  let marks=['等候','火候','加料'].map((label,k)=>'<div class="grade6"><b>'+label+'</b><span>'+[pat,cook,assembly][k]+'%</span></div>').join('');
- let line1=j.story?j.story.after:j.news||'练习不计收入';
+ let line1=j.story?j.story.after:(j.sliceF===7?'刀工 +¥3　':'')+(j.bonus?'飞勺 '+j.chain+' 连中 +¥'+j.bonus+'　':'')+(j.news||'练习不计收入');
  let act=mode==='practice'?'<button class="oval6" onclick="startPractice('+j.d.id+')">再练一碗</button> <button class="oval6" onclick="hideModal();home()">回店里</button>':'<button class="oval6 continue6" onclick="nextOrder()">'+(last?'打烊结账':'继续下一张')+' ▶</button>';
  showModal('<div class="reaction6">'+svg(1280,720,diningRoom()+g(410,310,dinerKid(j.guest,1.1,1,{wave:score>80,happy:score>=90,disappointed:score<70}),1.48)+g(0,418,wood)+g(0,652,trimCounter)+g(182,390,bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice)),.92))+'<div class="aside7"><small style="background:'+speech7[j.guest][6]+'">'+(plain7()?'普通话':region7(j.guest))+'</small>'+read7(verdict7(j))+'</div><div class="rating6"><h1>'+people[j.guest]+' · '+j.d.name+' · '+score+' 分</h1><strong>'+('★'.repeat(stars)+'☆'.repeat(5-stars))+'</strong><div>'+marks+'</div><b>'+(mode==='practice'?'练习完成':'小费 ¥'+j.tip+'　共收 ¥'+total+(j.bill.ticket?'　游玩券 +1':''))+'</b><p>'+line1+'</p>'+act+'</div></div>',true);
  overlay.dataset.exit='order'
@@ -1469,14 +1469,15 @@ function renderHome(){
  let a=storyRecord(),label=a.complete?'重温故事':a.chapter===3?'选择结局':a.chapter||a.pages?'继续故事':'故事模式';
  const wall=grad('dawn6','#f7951d','#ffec7b')+r(0,0,1280,800,0,'url(#dawn6)')+opacity(.49,rays(638,383,1,'#fffcbd'))+g(0,0,rep(20,i=>g(64*i,-18,rim('M0 0H64V79Q32 116 0 79Z',i%2?'#fff5d8':'#e94521',3))))+g(77,75,mark('M0 0V72',5)+g(0,81,silkBall(),1.08))+g(1195,84,mark('M0 0V70',5)+g(0,75,silkBall(),1.11));
  let side=(i,x,y,side)=>g(x,y,'<g id="homeStar'+i+'"></g>',1.39,side*6);
- let art=wall+side(2,170,410,1)+side(8,1114,422,-1)+g(0,581,wood)+g(0,699,trimCounter)+g(5,519,toolRack,.59)+g(1282,519,flip(toolRack),.59)+g(325,293,dish(0),1.37)+shopLogo()+bright(357,417,1,-15)+bright(935,574,.8,5);
- area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="quick6 gloss6" onclick="quick6()">开灶备料</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="programM()">▶ 放映室</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
+ let art=wall+side(2,170,410,1)+side(8,1114,422,-1)+g(0,581,wood)+g(0,699,trimCounter)+g(5,519,toolRack,.59)+g(1282,519,flip(toolRack),.59)+g(325,293,dish(0),1.37)+'<g id="titleLadleF"></g>'+shopLogo()+bright(357,417,1,-15)+bright(935,574,.8,5);
+ area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="arcadeF gloss6" onclick="shotF(firstF())"><i>★</i> 飞勺闯关</button><button class="quick6 gloss6" onclick="quick6()">开灶备料</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="programM()">▶ 放映室</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
  animateTitle7(performance.now(),true)
 }
 let lastTitle7=-1;
 function animateTitle7(now,force=false){
  if(!force&&(Math.floor(now/54)===lastTitle7||!$('homeStar2')))return;
  lastTitle7=Math.floor(now/54);
+ if(typeof window.titleTossF==='function'&&$('titleLadleF'))$('titleLadleF').innerHTML=titleTossF(now*.001);
  for(let i of [2,8]){
   let t=now*.001+i*.61;
   $('homeStar'+i).innerHTML=dinerKid(i,t,i===2?1:-1,{wave:i===2,happy:i===8&&t%4<2.65,pose:i===8?'offer':'',talk:i===2&&t%4<.56})
@@ -2172,7 +2173,7 @@ window.addEventListener('blur',stopGrab8)
 let dawn9=null;
 function prepShift(kind='free'){
  cancel8();hideModal();storyMode=kind;mode='prep';station='prep';jobs=[];current=null;clock=0;
- goal=kind==='story'?4:5;arrivals=0;dayEarn=dayStars=0;nextArrival=Infinity;
+ goal=kind==='story'?4:dayPlan.length;arrivals=0;dayEarn=dayStars=0;nextArrival=Infinity;
  let a=storyRecord(),story=kind==='story';
  let ids=(story?chapterPlan[a.chapter].orders:dayPlan).map(v=>v.id);
  let keys=Object.keys(stock8).filter(key=>ids.some(i=>potFor8(i)===key));
