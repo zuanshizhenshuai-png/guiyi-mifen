@@ -36,7 +36,7 @@ const starsF=()=>recordsF().reduce((a,b)=>a+(b||0),0);
 const limitF=()=>Math.min(11,Array.from({length:12},(_,i)=>recordsF()[i]||0).filter(Boolean).length);
 const boundF=(x,a,b)=>Math.max(a,Math.min(x,b));
 const toolF=()=>saved.spoon||0;
-const plateF=()=>saved.tossMode??1;
+const plateF=()=>saved.tossMode??0;
 const firstF=()=>saved.nextStop==null?limitF():Math.min(saved.nextStop,limitF());
 const listF=id=>recipes[id].steps.flatMap(s=>s.items||[]);
 const starLineF=n=>'★'.repeat(n)+'☆'.repeat(3-n);
@@ -155,7 +155,7 @@ function pauseF(){
  let s=flyingF();if(!s||s.phase==='result')return;
  s.paused=!s.paused;s.touch=null;s.last=performance.now();
  let sh=$('shadeF');sh.hidden=!s.paused;
- if(s.paused)sh.innerHTML='<div class="receiptF"><h2>先歇口气</h2><p>按住往右推，抬高弧线，松手把配料抛进钢盆。瞄准红心，顺路吃掉金币。</p><p>'+(s.day?'猜对口味再接住才有小费。原味出餐不扣分。':'接住三勺得一星。吃到两枚金币、两次命中红心，各加一星。')+'</p>'+mButton('继续','pauseF()','green')+mButton(saved.sound?'音效 · 开':'音效 · 关','toggleSound();this.textContent=saved.sound?&quot;音效 · 开&quot;:&quot;音效 · 关&quot;','blue')+(s.day?mButton('原味出餐','skipF()','dark'):mButton('回首页','leaveF()','dark'))+'</div>'
+ if(s.paused)sh.innerHTML='<div class="receiptF"><h2>先歇口气</h2><p>按住往右推，抬高弧线，松手把配料抛进钢盆。瞄准红心，顺路吃掉金币。</p><p>'+(s.day?'猜对口味再接住才有小费。原味出餐不扣分。':'接住三勺得一星。吃到两枚金币、两次命中红心，各加一星。')+'</p>'+mButton('继续','pauseF()','green')+mButton(saved.sound?'音效 · 开':'音效 · 关','toggleSound();this.textContent=saved.sound?&quot;音效 · 开&quot;:&quot;音效 · 关&quot;','blue')+(s.day?mButton('原味出餐','skipF()','dark'):mButton(inFair12?'回夜市':'回首页','leaveF()','dark'))+'</div>'
 }
 document.addEventListener('visibilitychange',()=>{let s=flyingF();if(document.hidden&&s&&!s.paused)pauseF()});
 function controlF(el,s){
@@ -296,7 +296,12 @@ function frameF(now,s){
  if(after&&age>(s.day?1.65:1.06))againF(s)
 }
 
-function leaveF(){exitMarket();home();layoutStreet(true)}
+let inFair12=false;
+function fairToss12(){inFair12=true;routeF()}
+function leaveF(){
+ if(inFair12){inFair12=false;nightMarket();return}
+ exitMarket();home();layoutStreet(true)
+}
 function tryBonusF(j){
  if(mode!=='day'||j.story||!plateF()||j.attempted)return;
  j.attempted=true;
@@ -343,7 +348,7 @@ function recapF(s){
  '<div class="m-line">'+mButton('选关装备','routeF()','dark')+mButton('再来一局','shotF('+s.n+')',ok?'blue':'green')+'</div>'+
  (ok&&s.n!==11?mButton('下一站　'+recipes[stopsF[s.n+1][0]].name+' ▶','shotF('+(s.n+1)+')','green nextF'):
  !ok&&!s.bought?mButton('加赛补 '+(3-s.landed.length)+' 勺 ¥6　·　存款 ¥'+saved.cash,'buyShotF()','nextF',saved.cash<6):'')+
- mButton('回粉铺','leaveF()','exitF')+'</div>';
+ mButton(inFair12?'回夜市':'回粉铺','leaveF()','exitF')+'</div>';
  for(let k=0;k<count;k++)beep([660,830,1046][k],.19,k*.14)
 }
 function buyShotF(){
@@ -357,7 +362,7 @@ function routeF(){
  let levels=stopsF.map(([id,who,items,title],i)=>mButton(svg(161,105,g(1,-1,dish(id),.35))+
   '<span><small>'+(i+1)+'　'+title+'</small><b>'+recipes[id].name+'</b><em>'+(i<=limitF()?starLineF(recordsF()[i]||0):'待解锁')+'</em></span>','shotF('+i+')','stopF',i>limitF())).join('');
  let kit=toolsF.map(([title,cost,info,color],i)=>mButton('<b>'+title+'</b><small>'+(cost>best?'满 '+cost+' 星解锁':info)+'</small>','equipF('+i+')','equipF'+(i===toolF()?' blue':''),cost>best)).join('');
- pageMarket('route','<section class="roadF"><div class="headingF"><h1>飞勺十二站</h1><strong>★ '+best+' / 36</strong>'+mButton('回粉铺','leaveF()','dark')+'</div><div class="routeGrid">'+levels+'</div><div class="kitF">'+kit+'</div><p>挑战和营业共用一件装备。第一次通关得一张券，每颗新星得 5 元。</p></section>')
+ pageMarket('route','<section class="roadF"><div class="headingF"><h1>飞勺十二站</h1><strong>★ '+best+' / 36</strong>'+mButton(inFair12?'回夜市':'回粉铺','leaveF()','dark')+'</div><div class="routeGrid">'+levels+'</div><div class="kitF">'+kit+'</div><p>挑战和营业共用一件装备。第一次通关得一张券，每颗新星得 5 元。</p></section>')
 }
 function equipF(k){if(starsF()<toolsF[k][1])return;saved.spoon=k;persist();beep(879,.17);routeF()}
 

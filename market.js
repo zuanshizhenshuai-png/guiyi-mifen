@@ -261,7 +261,7 @@ function nightMarket(){
   ['升级铺','添置家伙','mBrowse(&quot;shop&quot;)',g(51,46,bareSkim8(),.37,1)]
  ];
  const text=d.first.length?d.first.map(i=>people[i]).join('、')+'加入了花车队！':'今晚的花车就要出发啦！';
- pageMarket('night','<div class="marketGrid"><div class="m-fair"><div class="m-ribbon">柳江夜市</div>'+svg(650,425,'<g id="fairStage"></g>')+'<div class="m-stamp"><strong>'+text+'</strong><div>'+rep(3,i=>'<i class="'+(i<stamp?'stamped':'')+'">'+(i<stamp?'好':'·')+'</i>')+'<b>'+(d.wage?'三天工钱 +¥60':'再收档 '+(3-stamp)+' 天领 ¥60')+'</b></div><span>'+challenge(d.day)[0]+'　'+(d.extra?'达成！多得 1 张券':'明天再接再厉')+'</span>'+mButton('★ 奖章册　'+honorsM.filter(row=>row[2]()).length+' / 8','medalsM()','awardsM')+'</div></div>'+
+ pageMarket('night','<div class="marketGrid"><div class="m-fair"><div class="m-ribbon">柳江夜市</div>'+svg(650,425,'<g id="fairStage"></g>')+'<div class="m-stamp"><strong>'+text+'</strong><div>'+rep(3,i=>'<i class="'+(i<stamp?'stamped':'')+'">'+(i<stamp?'好':'·')+'</i>')+'<b>'+(d.wage?'三天工钱 +¥60':'再收档 '+(3-stamp)+' 天领 ¥60')+'</b></div><span>'+challenge(d.day)[0]+'　'+(d.extra?'达成！多得 1 张券':'明天再接再厉')+'</span>'+'<div>'+mButton('★ 奖章册 '+honorsM.filter(row=>row[2]()).length+' / 8','medalsM()','awardsM')+mButton('飞勺闯关','fairToss12()','blue awardsM')+'</div></div></div>'+
  '<section class="m-book"><div class="m-kicker">存款 ¥'+saved.cash+'　·　游玩券 × '+saved.street.tickets+'</div><h1>收摊后，逛一逛</h1><div class="m-stalls">'+entries.map(([name,tag,action,art])=>mButton(svg(104,100,art)+'<span>'+name+'<small>'+tag+'</small></span>',action,'stall')).join('')+'</div><div class="m-line">'+mButton('回首页','report=null;exitMarket();home()','dark')+mButton('看日结','showReport(true)','blue')+(d.history?mButton('回放映室','programM()','green big'):mButton(d.story?'收档看故事':'准备下一天','exitMarket();afterReport()','green big next-day'))+'</div></section></div>');
  let roster=crowd(),art=grad('fair','#2d254e','#8a5982')+r(0,0,660,430,0,'url(#fair)')+rep(35,i=>bright(i*83%650,i*43%244,.22,9))+e(541,87,49,49,'#ffefae')+
  rep(19,i=>g(i*38,187+cos(i*5)*11,r(-20,0,42,136,1,'#233456')+p('M-34 0Q0 -10 0 -29Q9 -11 30 0Z','#1a2543')+rep(4,k=>r(-14+k%2*18,9+Math.floor(k/2)*28,11,17,2,'#efa743'))))+
@@ -317,7 +317,7 @@ function programM(){
  pageMarket('film','<div class="marketGrid"><div class="m-fair">'+svg(1280,720,'<g id="trailerM"></g>')+'<div class="m-ribbon">老街放映室</div></div>'+
  '<section class="m-book"><div class="m-kicker">桂姨米粉铺　·　街坊故事</div><h1>米粉铺的一天</h1><p>从清早翻牌开张，到打烊数小费。试映不改变存档。</p>'+
  mButton('▶ 看完整一天 · 约 42 秒','previewDay()','green fullM')+mButton('▶ 只看阿桃嗦粉','exitMarket();playReel()','soloM')+entry+
- '<div class="m-line">'+mButton('回首页','exitMarket();home()','dark')+mButton('奖章册','medalsM()','blue')+'</div></section></div>');
+ '<div class="m-line">'+mButton('回首页','exitMarket();home()','dark')+mButton('奖章册','medalsM()','blue')+mButton('飞勺闯关','routeF()','big green')+'</div></section></div>');
  runMarket(t=>{$('trailerM').innerHTML=shopArt(t%6.6,false,DEMO.guest)})
 }
 function previewDay(){

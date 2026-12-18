@@ -705,7 +705,7 @@ document.addEventListener('touchend',ev=>{
 
 const chapterPlan=[
  {title:'第一章　早市第一锅',name:'早市第一锅',orders:[
-  {id:0,guest:0,say:'你回来得正好。周末老街要办十二碗味道展，我们正缺一碗柳州螺蛳粉。',note:'酸笋、螺汤、脆腐竹，各有下锅的时机。',after:'阿桃把第一段采访记下来，旧粉谱终于有了第一行。'},
+  {id:0,guest:0,say:'小满，说好了第一碗我先尝！螺蛳粉，我边吃边记。',note:'酸笋、螺汤、脆腐竹，各有下锅的时机。',after:'阿桃把第一段采访记下来，旧粉谱终于有了第一行。'},
   {id:1,guest:6,say:'桂林粉要用鲜粉烫几秒，滤干了，才挂得住秘制卤水。',note:'鲜粉短烫、滤干，再配卤水、锅烧和黄豆。',after:'方叔想起了卤水香，第二页的字也慢慢清楚。'},
   {id:4,guest:1,say:'我妈妈做生榨，米要先发酵。那点微酸，吃起来才像小时候。',note:'发酵粉团现榨，粉条落入滚水后再捞起。',after:'阿海说起妈妈的老摊，第三页记下了那股米香。'},
   {id:6,guest:7,say:'融水滤粉要轻轻摇筛。我外公修的筛子边上有点歪，手法得跟着变。',note:'米浆过筛、沸水成形，卤水和花生碎收尾。',after:'旧筛子的故事，成了第四页最特别的一笔。'}]},
@@ -761,6 +761,7 @@ function storyOpen(){
  if(i>=3){storyChoice();return}
  if(a.pages===4*(i+1)){if(a.pending===a.pages)finishShift();else storyEndShift();return}
  if(a.pages>4*i){hubOpen('story');return}
+ if(i===0){prepShift('story');return}
  showStoryScene(chapterPlan[i].title,storyTalk[i],[8,4,0][i],()=>hubOpen('story'),'准备开档',i)
 }
 function storyEndShift(){
@@ -778,7 +779,9 @@ function playEnding(v,cb){showStoryScene(v==='craft'?'尾声　放学粉':'尾�
 function storyAlbum(){
  showModal('<button class="modal-close" onclick="endDialog()">×</button><h1>老街放映室</h1><p>粉谱已补齐。选一幕重温，也可以给故事换个结局。</p><div class="replays">'+chapterPlan.map((c,i)=>'<div>'+face([8,4,0][i],true)+'<b>'+c.title+'</b><button class="button gold" onclick="replayChapter('+i+',false)">开档前</button><button class="button" onclick="replayChapter('+i+',true)">收档后</button></div>').join('')+'</div><button class="button teal" onclick="playEnding(storyRecord().choice,storyAlbum)">重温结局</button>　<button class="button gold" onclick="storyChoice()">换个结局</button>',true);overlay.dataset.exit='home'
 }
-function replayChapter(i,after){showStoryScene(chapterPlan[i].title,(after?closings:storyTalk)[i],[8,4,0][i],storyAlbum,'回放映室',i,after)}
+function replayChapter(i,after){
+ if(!i&&!after){hideModal();home();comic12.start(false,storyAlbum);return}
+ showStoryScene(chapterPlan[i].title,(after?closings:storyTalk)[i],[8,4,0][i],storyAlbum,'回放映室',i,after)}
 function showStoryScene(title,lines,who,done,label,day,close=false){
  toastEl.hidden=true;storySceneState={title,lines,index:0,who,done,label,day,close};renderStoryScene()
 }
@@ -1453,7 +1456,7 @@ function drillResult(j,score,stars,total,assembly,cook,pat){
  let marks=['等候','火候','加料'].map((label,k)=>'<div class="grade6"><b>'+label+'</b><span>'+[pat,cook,assembly][k]+'%</span></div>').join('');
  let line1=j.story?j.story.after:(j.sliceF===7?'刀工 +¥3　':'')+(j.bonus?'飞勺 '+j.chain+' 连中 +¥'+j.bonus+'　':'')+(j.news||'练习不计收入');
  let act=mode==='practice'?'<button class="oval6" onclick="startPractice('+j.d.id+')">再练一碗</button> <button class="oval6" onclick="hideModal();home()">回店里</button>':'<button class="oval6 continue6" onclick="nextOrder()">'+(last?'打烊结账':'继续下一张')+' ▶</button>';
- showModal('<div class="reaction6">'+svg(1280,720,diningRoom()+g(410,310,dinerKid(j.guest,1.1,1,{wave:score>80,happy:score>=90,disappointed:score<70}),1.48)+g(0,418,wood)+g(0,652,trimCounter)+g(182,390,bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice)),.92))+'<div class="aside7"><small style="background:'+speech7[j.guest][6]+'">'+(plain7()?'普通话':region7(j.guest))+'</small>'+read7(verdict7(j))+'</div><div class="rating6"><h1>'+people[j.guest]+' · '+j.d.name+' · '+score+' 分</h1><strong>'+('★'.repeat(stars)+'☆'.repeat(5-stars))+'</strong><div>'+marks+'</div><b>'+(mode==='practice'?'练习完成':'小费 ¥'+j.tip+'　共收 ¥'+total+(j.bill.ticket?'　游玩券 +1':''))+'</b><p>'+line1+'</p>'+act+'</div></div>',true);
+ showModal('<div class="reaction6">'+svg(1280,720,diningRoom()+g(410,310,dinerKid(j.guest,1.1,1,{wave:score>80,happy:score>=90,disappointed:score<70}),1.48)+g(0,418,wood)+g(0,652,trimCounter)+g(182,390,bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice)),.92))+(j.story?comic12.stamp(j.story.page):'')+'<div class="aside7"><small style="background:'+speech7[j.guest][6]+'">'+(plain7()?'普通话':region7(j.guest))+'</small>'+read7(verdict7(j))+'</div><div class="rating6"><h1>'+people[j.guest]+' · '+j.d.name+' · '+score+' 分</h1><strong>'+('★'.repeat(stars)+'☆'.repeat(5-stars))+'</strong><div>'+marks+'</div><b>'+(mode==='practice'?'练习完成':'小费 ¥'+j.tip+'　共收 ¥'+total+(j.bill.ticket?'　游玩券 +1':''))+'</b><p>'+line1+'</p>'+act+'</div></div>',true);
  overlay.dataset.exit='order'
 }
 
@@ -1466,18 +1469,18 @@ function shopLogo(){
 }
 function renderHome(){
  mode='home';current=null;station='order';storySceneState=null;storyMode='free';app.classList.add('at-home');$('header').innerHTML='';nav.innerHTML='';area.dataset.station='home';
- let a=storyRecord(),label=a.complete?'重温故事':a.chapter===3?'选择结局':a.chapter||a.pages?'继续故事':'故事模式';
+ let a=storyRecord(),label=a.complete?'重温故事':a.chapter===3?'选择结局':a.chapter||a.pages?'继续营业':'开始营业';
  const wall=grad('dawn6','#f7951d','#ffec7b')+r(0,0,1280,800,0,'url(#dawn6)')+opacity(.49,rays(638,383,1,'#fffcbd'))+g(0,0,rep(20,i=>g(64*i,-18,rim('M0 0H64V79Q32 116 0 79Z',i%2?'#fff5d8':'#e94521',3))))+g(77,75,mark('M0 0V72',5)+g(0,81,silkBall(),1.08))+g(1195,84,mark('M0 0V70',5)+g(0,75,silkBall(),1.11));
  let side=(i,x,y,side)=>g(x,y,'<g id="homeStar'+i+'"></g>',1.39,side*6);
- let art=wall+side(2,170,410,1)+side(8,1114,422,-1)+g(0,581,wood)+g(0,699,trimCounter)+g(5,519,toolRack,.59)+g(1282,519,flip(toolRack),.59)+g(325,293,dish(0),1.37)+'<g id="titleLadleF"></g>'+shopLogo()+bright(357,417,1,-15)+bright(935,574,.8,5);
- area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="arcadeF gloss6" onclick="shotF(firstF())"><i>★</i> 飞勺闯关</button><button class="quick6 gloss6" onclick="quick6()">开灶备料</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="programM()">▶ 放映室</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
+ let art=wall+side(2,170,410,1)+side(8,1114,422,-1)+g(0,581,wood)+g(0,699,trimCounter)+g(5,519,toolRack,.59)+g(1282,519,flip(toolRack),.59)+g(325,293,dish(0),1.37)+'<g id="titleSteam12"></g>'+shopLogo()+bright(357,417,1,-15)+bright(935,574,.8,5);
+ area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="introAgain gloss6" onclick="comic12.start()">开场漫画</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button><button class="quick6 gloss6" onclick="quick6()">自由营业</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="programM()">▶ 放映室</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
  animateTitle7(performance.now(),true)
 }
 let lastTitle7=-1;
 function animateTitle7(now,force=false){
  if(!force&&(Math.floor(now/54)===lastTitle7||!$('homeStar2')))return;
  lastTitle7=Math.floor(now/54);
- if(typeof window.titleTossF==='function'&&$('titleLadleF'))$('titleLadleF').innerHTML=titleTossF(now*.001);
+ if($('titleSteam12'))$('titleSteam12').innerHTML=steam(644,446,now*.001,1.32,6);
  for(let i of [2,8]){
   let t=now*.001+i*.61;
   $('homeStar'+i).innerHTML=dinerKid(i,t,i===2?1:-1,{wave:i===2,happy:i===8&&t%4<2.65,pose:i===8?'offer':'',talk:i===2&&t%4<.56})
@@ -1543,7 +1546,7 @@ function request7(i,id,revisit=false){
  let o=variants[i];return o.length===2?[...o,s[1],s[2]]:o
 }
 const memory7=[
- ['克哪凯找柳州味？你这碗螺蛳粉，我要拍去参展！','去哪儿找柳州味？你这碗螺蛳粉，我要拍去参展！'],
+ ['小满，讲好头碗归我的啵！螺蛳粉，我边吃边记。','小满，说好了第一碗我先尝！螺蛳粉，我边吃边记。'],
  ['额两卤菜。粉冒一下，水滤干，卤岁才挂得住。','二两卤菜粉。粉烫一下，水滤干，卤水才挂得住。','卤岁','卤水'],
  ['小时候吃朝，阿妈现榨一碗粉。就爱那点酸。','小时候吃早饭，妈妈现榨一碗粉。就爱那点酸。'],
  ['返融水食粉，外公嗰把筛有啲歪，手要跟住偏。','回融水吃粉，外公那把筛有点歪，手要跟着偏。'],
@@ -2184,7 +2187,7 @@ function prepShift(kind='free'){
   if(story&&a.pages%4){b.phase='ready';b.at=stock8[key].put.length}
  }
  if(!keys.length||story&&a.pages%4){openDay9();return}
- toastEl.hidden=true;renderDawn9();beep(654,.13);beep(826,.16,.14)
+ toastEl.hidden=true;renderDawn9();if(story)comic12.dawn(a.chapter);beep(654,.13);beep(826,.16,.14)
 }
 function active9(){return pantry8[dawn9.keys[dawn9.focus]]}
 function ready9(){return dawn9.keys.filter(k=>pantry8[k].phase==='ready').length}
@@ -2218,7 +2221,7 @@ function dayArt9(){
  let tag=g(1129,50,mark('M-101 0L-102 -71M101 0L102 -71',8)+r(-126,-33,252,66,11,'#f1b357',line,5)+r(-118,-26,236,52,6,'#70402b','#fff0af',3)+word(0,11,'还没开门',32,'#fff0c3')+rep(2,k=>e(k?94:-94,1,6,6,'#ffc459',line,2)),1,3);
  let counter=grad('tile9','#eef9f3','#7b949c')+r(-5,344,1290,155,8,'url(#tile9)',line,5)+r(0,350,1280,12,2,'#455360')+r(0,354,1280,4,1,'#c3d3cf')+rep(14,i=>g(i*101,380+35*sin(i*4),p('M0 0h70l-31 4h-72Z','#ffffff63')))+r(0,454,1280,37,0,'#536875',line,5)+r(0,458,1280,6,1,'#d2e2e8');
  let bench=r(0,483,1280,255,0,'#813521',line,4)+rep(4,i=>r(-3,i*61+491,1288,59,3,i%2?'#a14c2c':'#a9542b','#622823',3)+r(0,i*61+494,1280,5,0,'#db8246'))+rep(34,i=>r((i*317)%1280,505+197*(i*83%137)/137,42+i%73,4,2,'#6e352657'));
- return wall8()+sign+sun+word(242,61,'早市 · 第 '+saved.day+' 天',32,'#fff3b2',line,5)+tag+counter+bench
+ return wall8()+sign+sun+word(242,61,'早市 · 第 '+(storyMode==='story'?storyRecord().chapter+1:saved.day)+' 天',32,'#fff3b2',line,5)+tag+counter+bench
 }
 function renderDawn9(){
  app.classList.remove('at-home','story-shift');area.dataset.station='prep';$('header').innerHTML='';

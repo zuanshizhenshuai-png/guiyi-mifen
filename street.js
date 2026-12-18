@@ -91,7 +91,7 @@ function labelW(name,art){return '<span class="artW">'+art+'</span><b>'+name+'</
 function homePadW(){
  const a=storyRecord();
  let opts=[['米粉谱',g(115,68,notebook(),.68,-9),openBook],['换装间',g(21,10,bare(costumePart(0,0)),.93),()=>hubOpen('free','wear')],['花车游行',g(115,70,silkBall(),.89,-10),()=>hubOpen('free','parade')],['街坊剧场',g(116,90,portrait(0,{eyes:'joy',mouth:'big'}),.79),()=>visitCast7()],['放映室',g(115,70,r(-78,-48,156,96,14,'#0c8078',line,7)+p('M-16 -30L33 0L-16 29Z','#ffdf67',line,5)+rep(4,i=>r(i*37-64,-56,20,16,4,'#fffce7',line,4)),1,-6),()=>programM()],['店铺管理',g(55,8,bare(navIcon(3)),2.5),()=>hubOpen()]];
- return buttonW('<b>★　飞勺闯关</b><small>第 '+(firstF()+1)+' 站　'+recipes[stopsF[firstF()][0]].name+'　▶</small>',()=>shotF(firstF()),'arcadeW')+'<div class="homeTopW">'+buttonW(navIcon(1)+'开灶备料',quick6,'greenW primaryW')+buttonW('<span>'+textW(oneW('#game .begin'))+'</span><small>粉谱 '+a.pages+' / 12</small>',storyOpen,'orangeW primaryW')+'</div><div class="featuresW">'+opts.map(([name,art,act])=>buttonW(labelW(name,svg(230,145,art)),act,'tileW')).join('')+'</div><div class="footerW"><b>'+titles[rank()]+'</b><span>第 '+saved.day+' 天</span>'+moneyW()+'</div>'
+ return buttonW('<b>'+textW(oneW('#game .begin'))+'</b><small>粉谱 '+a.pages+' / 12　▶</small>',storyOpen,'greenW storyW')+'<div class="homeTopW">'+buttonW('开场漫画',()=>comic12.start(),'darkW primaryW')+buttonW(navIcon(1)+'自由营业',quick6,'orangeW primaryW')+'</div><div class="featuresW">'+opts.map(([name,art,act])=>buttonW(labelW(name,svg(230,145,art)),act,'tileW')).join('')+'</div><div class="footerW"><b>'+titles[rank()]+'</b><span>第 '+saved.day+' 天</span>'+moneyW()+'</div>'
 }
 function stockPadW(){
  let practice=mode==='practice',b=practice?batch8(potFor8(current.d.id)):active9(),d=stock8[b.kind];
@@ -200,7 +200,7 @@ function specialPadW(type){
  if(type==='report')return paperW(titleW('早市收摊啦！',moneyW())+subW('送出 '+report.n+' 单　收入 ¥'+report.total+'　游玩券 +'+report.tickets)+subW(['等候','火候','加料'].map((n,i)=>n+report.ratings[i]+'%').join('　')))+choicesW('#overlay footer button','greenW');
  if(type==='result'){
   let j=current;
-  return paperW(titleW(textW(oneW('#overlay .rating6 h1')))+subW((plain7()?'普通话':region7(j.guest))+' · '+read7(verdict7(j)))+subW(textW(oneW('#overlay .rating6>b')))+subW(textW(oneW('#overlay .rating6 p'))))+rowW(['等候','火候','加料'].map((v,i)=>'<b class="gradeW">'+v+' '+[j.bill.pat,j.bill.cook,j.bill.assembly][i]+'%</b>').join(''))+choicesW('#overlay .rating6 button','greenW')
+  return paperW(titleW(textW(oneW('#overlay .rating6 h1')))+subW((plain7()?'普通话':region7(j.guest))+' · '+read7(verdict7(j)))+subW(textW(oneW('#overlay .rating6>b')))+subW((j.story?'粉谱 '+j.story.page+' / 12　':'')+textW(oneW('#overlay .rating6 p'))))+rowW(['等候','火候','加料'].map((v,i)=>'<b class="gradeW">'+v+' '+[j.bill.pat,j.bill.cook,j.bill.assembly][i]+'%</b>').join(''))+choicesW('#overlay .rating6 button','greenW')
  }
  return type==='hub'?hubPadW():dialogPadW()
 }
