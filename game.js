@@ -2,16 +2,16 @@
 
 // 动作依次为配料选择、滑动或点按、火候、调味。营业与练习共用同一份配方。
 const recipes=[
-['螺蛳粉','柳州',15,'螺汤要够香，腐竹要脆！','先炒石螺，再和筒骨、香料一起熬汤。干榨粉提前泡软，烫好配酸笋和木耳，浇热汤后趁腐竹还脆时上桌。','中国非遗网 · 柳州螺蛳粉制作技艺','https://www.ihchina.cn/project_details/23595','泡软干榨粉|!滚水烫粉/捞粉滤水|酸笋 木耳|螺蛳汤|炸腐竹 花生'],
+['螺蛳粉','柳州',15,'螺汤要够香，腐竹要脆！','先炒石螺，再和筒骨、香料一起熬汤。干榨粉提前泡软，烫好配酸笋和木耳，浇热汤后趁腐竹还脆时上桌。','中国非遗网 · 柳州螺蛳粉制作技艺','https://www.ihchina.cn/project_details/23595','泡软干榨粉|!滚水烫粉/捞粉|~提篓沥水/↕|酸笋 木耳|螺蛳汤|炸腐竹 花生'],
 ['桂林米粉','桂林',12,'先干拌，锅烧要脆！','鲜粉下热水稍烫就捞起，滤净水分才挂得住卤。切好卤牛肉与脆皮锅烧，浇香料高汤熬成的卤水，配炸黄豆。','中国非遗网 · 桂林米粉制作技艺','https://www.ihchina.cn/Article/Index/detail?id=23596','鲜圆粉|!热水冒粉/提篓|~甩水滤干/↕|卤牛肉 锅烧|卤水 黄豆'],
 ['卷筒粉','南宁',10,'卷紧一点，记得黄皮酱！','把米浆摊薄，蒸到鼓泡后揭起粉皮。配炒好的肉末和豆角，卷成筒，淋酸甜黄皮酱。','广西新闻网 · 莫姐卷筒粉','https://www.gxnews.com.cn/staticpages/20170902/newgx59a9f652-16493560.shtml','米浆|~摊平米浆/↔|!蒸至鼓泡/揭粉皮|熟肉末 豆角|~卷成筒/↑|黄皮酱'],
 ['老友粉','南宁',14,'先爆香再煮，有锅气才对味！','热锅先爆香蒜、豆豉、辣椒和酸笋，炒入肉片后加汤煮熟，再下切粉稍煮，出锅前撒葱。','广西新闻网 · 寻找邕城隐于市的老字号','https://gxxwfb.gxnews.com.cn/staticpages/20091202/newgx4b15b549-2451124.shtml','蒜豉椒 酸笋|~旺火爆香/↑|瘦肉|~翻炒肉片/↑|骨汤 鲜切粉|!滚汤煮透/起锅|葱花'],
 ['生榨粉','南宁',12,'就想吃现榨的那股微酸！','泡米、发酵、磨浆、压干，制成有酸香的粉团。用榨具把粉挤进沸水，煮熟起锅，浇肉末和酱油膏，再放紫苏。','广西新闻网 · 南宁生榨米粉','https://news.gxnews.com.cn/staticpages/20240817/newgx66c004a0-21597374.shtml','发酵粉团|~压榨入锅/↓|!滚水煮粉/捞粉|熟肉末 酱油膏|紫苏 酸豆角'],
-['吊烧粉','宜州黄平',15,'来碗凉的，番茄汁酸甜开胃！','半肥瘦肉吊起炭烤，切片待用。凉粉配碎豆角、豆芽和韭菜，拌进卤水与番茄汁，最后铺上吊烧。','搜狐 · 宜州黄平吊烧粉','https://www.sohu.com/a/115710927_507825','半肥瘦肉|!吊炉炭烤/出炉|~切片备用/↓|凉米粉 豆芽韭菜 豆角|卤水 番茄汁|~拌匀铺肉/↔'],
+['吊烧粉','河池宜州',15,'来碗凉的，番茄汁酸甜开胃！','参照宜州黄平吊烧粉店的做法，半肥瘦肉吊起炭烤，切片待用。凉粉配碎豆角、豆芽和韭菜，拌进卤水与番茄汁，最后铺上吊烧。','美在广西 · 宜州黄平吊烧粉','https://www.sohu.com/a/115710927_507825','半肥瘦肉|!吊炉炭烤/出炉|~切片备用/↓|凉米粉 豆芽韭菜 豆角|卤水 番茄汁|~拌匀铺肉/↔'],
 ['滤粉','柳州融水',11,'米浆现滤，再撒些花生碎。','米浆倒入带孔的滤具，让细浆自然漏进滚水，煮好后捞起。融水这碗配卤水、肉末、花生碎和葱花。','柳州味道 · 融水滤粉','https://www.sohu.com/a/402201691_120206646','米浆|~摇筛漏粉/↔|!沸水煮两滚/捞粉|卤水 熟肉末|花生碎 葱花'],
-['三鲜粉','桂林',16,'三样都要，汤要鲜！','本店选桂林的三鲜搭配。骨汤沸起后把猪肝、瘦肉和粉肠汆熟，连汤浇到烫好的米粉上，最后加黄豆和葱花。','澎湃新闻 · 桂林米粉风味','https://www.thepaper.cn/newsDetail_forward_11447426','鲜圆粉|!烫热米粉/捞粉|骨汤|猪肝 瘦肉 粉肠|!骨汤汆三鲜/浇汤|黄豆 葱花'],
-['牛巴粉','玉林',15,'牛巴剪小块，酱汁别忘啦。','细米粉先烫软，把油润有嚼劲的牛巴剪在粉上。牛巴酱汁收尾，本店搭酸椒水和葱花，做干捞。','玉林新闻网 · 一根米粉里的玉林味','https://www.yunshangyulin.com/khd/a/wenzhang/294035.shtml','细米粉|!热水烫软/沥干|牛巴|~剪牛巴/↓|酸椒水 葱花|牛巴汁'],
-['炒粉','街边蛋炒',12,'炒得干香点，豆芽要脆！','这份家常炒粉用提前煮熟、冲凉沥干的米粉。先滑炒鸡蛋，再放豆芽和米粉，旺火颠炒，用酱油调味，最后撒葱。','下厨房 · Yummy小饭桶的炒米粉','https://m.xiachufang.com/recipe/107004732/','蛋液|~滑炒鸡蛋/↔|豆芽 熟米粉|~大火颠锅/↑|酱油|!炒出锅气/关火|葱花'],
+['三鲜粉','桂林',16,'三样都要，汤要鲜！','本店选桂林的三鲜搭配。骨汤沸起后把猪肝、瘦肉和粉肠汆熟，连汤浇到烫好的米粉上，最后加黄豆和葱花。','澎湃新闻 · 桂林米粉风味','https://www.thepaper.cn/newsDetail_forward_11447426','鲜圆粉|!烫热米粉/捞粉|骨汤|猪肝 瘦肉 粉肠|!骨汤汆三鲜/起锅|~分勺浇汤/◎|黄豆 葱花'],
+['牛巴粉','玉林',15,'牛巴剪小块，酱汁别忘啦。','细米粉先烫软，把油润有嚼劲的牛巴剪在粉上。牛巴酱汁收尾，本店搭酸椒水和葱花，做干捞。','平安广西网 · 玉林牛巴“出圈”记','https://pagx.cn/news.html?aid=433544','细米粉|!热水烫软/沥干|牛巴|~剪牛巴/↓|酸椒水 葱花|牛巴汁'],
+['炒粉','桂平米粉',12,'炒得干香点，豆芽要脆！','这道家常炒粉选用桂平罗秀米粉，取晒干的粉丝煮熟、冲凉沥干。先滑炒鸡蛋，再放豆芽和米粉，旺火颠炒，用酱油调味，最后撒葱。','广西新闻网 · 走进桂平罗秀米粉','https://m.tv.gxnews.com.cn/article.php?id=22004730','蛋液|~滑炒鸡蛋/↔|豆芽 熟米粉|~大火颠锅/↑|酱油|!炒出锅气/关火|葱花'],
 ['凉拌粉','南宁宾阳',12,'来份宾阳酸粉，酸甜又清爽！','选宾阳酸粉的吃法，把蒸好的粉托晾凉切开。叉烧和酸黄瓜铺在粉上，淋调味酱汁与酸甜醋，撒花生拌匀。','三联生活周刊 · 宾阳酸粉','https://www.lifeweek.com.cn/h5/article/detail.do?artId=173261','蒸粉托|~切凉粉托/↓|叉烧 酸黄瓜|酱汁 酸甜醋|花生 蒜末|~翻拌入味/↔'],
 ['烧鸭粉','桂林干拌',16,'烧鸭配切粉，卤汁拌匀咯！','参照桂林丽君社区一家小店的改良吃法。切粉烫热，铺现斩烧鸭和黄瓜丝，加蒜末，用混有鸭油的烧鸭卤汁干拌。','桂林晚报 · 烧鸭配米粉','https://epaper.guilinlife.com/glwbh5/glwb/20250612/Page05BC.htm','鲜切粉|!冒热切粉/滤水|烧鸭|~斩鸭铺面/↓|黄瓜丝 蒜末|烧鸭卤汁|~拌匀入味/↔']
 ].map(([name,city,price,line,note,src,url,seq],id)=>({name,city,price,line,note,src,url,id,steps:seq.split('|').map(s=>{
@@ -566,9 +566,10 @@ addEventListener('keydown',ev=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&reel&&!reel.paused)pauseReel()});
 function serveOrder(){
  if(modal||!current||current.status!=='serve'||current.serving)return;
- let j=current,pat=mode==='practice'?100:Math.max(0,Math.ceil(j.pat)),assembly=Math.max(10,100-j.mistakes*18),cook=Math.round((j.qualityCook+j.qualityMethod)/2),score=Math.max(0,Math.round(100-(100-assembly*.42-cook*.36-pat*.22)*(j.closer?1.45:1))),stars=Math.max(1,Math.min(5,Math.round(score/20))),tip=(Math.round(score/22)+(upgrade(2)?2:0)+visit(j.guest).badge)*(j.closer?2:1)+(j.bonus||0)+(j.sliceF===7?3:0),total=j.d.price+tip;
+ let j=current,pat=mode==='practice'?100:Math.max(0,Math.ceil(j.pat)),assembly=Math.max(10,100-j.mistakes*18),cook=Math.round((j.qualityCook+j.qualityMethod)/2),score=Math.max(0,Math.round(100-(100-assembly*.42-cook*.36-pat*.22)*(j.closer?1.45:1))),stars=Math.max(1,Math.min(5,Math.round(score/20))),tip=(Math.round(score/22)+(upgrade(2)?2:0)+visit(j.guest).badge)*(j.closer?2:1)+(j.bonus||0)+(j.sliceF===7?3:0),income=mode==='practice'?{}:tour13.reward(j,score),total=j.d.price+tip+(income.earned||0);
+ j.income=income;
  j.serving=true;
- playReel({guest:j.guest,id:j.d.id,level:j.spiceChoice,score,stars,plated:j.flavor?bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice,'',j.scatter||{})):null},()=>{
+ playReel({guest:j.guest,id:j.d.id,level:j.spiceChoice,score,stars,plated:j.flavor||j.plate13||j.scatter?bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice,'',j.scatter||{})):null},()=>{
   if(current!==j||j.done)return;
   noteOrder(j,score,stars,total,tip,assembly,cook,pat)
   Object.assign(j,{done:true,serving:false,status:'done',score,tip,served:jobs.filter(v=>v.done).length});
@@ -578,7 +579,10 @@ function serveOrder(){
 
 
 function roomMarkup(){return '<div id="room">'+shopRoom(590)+'</div>'}
-function bowlContents(j){return j.basePlaced.concat(j.placed.map(x=>x.name),j.flavor?[j.flavor]:[])}
+function bowlContents(j){
+ const toppings=j.plate13?.items||[];
+ return j.basePlaced.concat(j.placed.map(x=>x.name),j.flavor?[j.flavor]:[]).filter(x=>!toppings.includes(x)).concat(toppings)
+}
 function prepOrder(j){
  let steps=j.d.steps,last=steps.findLastIndex(s=>(s.t==='heat'||s.t==='move')&&!s.title.includes('拌'));
  j.cookEnd=last;j.buildLeft=j.buildLeft.filter(x=>x.step>last);
@@ -596,7 +600,7 @@ function progressStep(j){
 function chipMarkup(item,kind,key){
  let name=typeof item==='string'?item:item.name;return '<button class="'+(kind==='base'?'mini-chip':'ingredient-chip')+'" onpointerdown="beginDrag(event,\''+kind+'\',\''+key+'\')" aria-label="拖动'+name+'">'+servingIcon(name)+'<span>'+name+'</span></button>'
 }
-function swipePanel(task){return '<div class="swipe-zone" id="swipeZone"><strong>'+task.act+'</strong><small>顺着箭头滑动</small></div>'}
+function craftPanel(task){return '<button class="swipe-zone" onclick="craft13.open()">'+task.title+' · 手艺台</button>'}
 function potGraphic(j){
  const task=j.d.steps[j.currentRecipeStep],next=j.d.steps.slice(j.currentRecipeStep).find(s=>s.t!=='pick'),title=next?.title||'',steam=/蒸|摊平|卷成/.test(title),slice=/剪|斩|切/.test(title),roast=title.includes('炭烤'),pan=/炒|颠|爆香/.test(title),sieve=/摇筛|压榨/.test(title);
  let vessel=(slice?g(230,148,r(-189,-108,378,216,35,'#f8cb74',line,7)+rep(7,k=>r(-171,k*29-89,342,4,2,'#cd8045'))):bare(cook({id:j.d.id,added:j.basePlaced,choice:0},next||task)));
@@ -645,23 +649,11 @@ function finishHeat(){
  let x=heatPosition(),easy=upgrade(0),q=x>=(easy?33:37)&&x<=(easy?70:66)?100:x>=20&&x<=80?72:42;
  current.qualityCook=Math.min(current.qualityCook,q);methodDone(q);beep(q>80?790:300,.14)
 }
-function bindSwipe(){
- let el=$('swipeZone');if(!el)return;let start=null;
- el.onpointerdown=ev=>{if(!modal){start=[ev.clientX,ev.clientY];el.setPointerCapture(ev.pointerId)}};
- el.onpointercancel=()=>start=null;
- el.onpointerup=ev=>{
-  if(!start||!current||modal)return;
-  let dx=ev.clientX-start[0],dy=ev.clientY-start[1];start=null;
-  if(Math.hypot(dx,dy)<28*app.getBoundingClientRect().width/1280){toast('按箭头方向再滑远一点');return}
-  let arrow=current.d.steps[current.currentRecipeStep].act,ok=arrow==='↔'?Math.abs(dx)>Math.abs(dy):arrow==='↕'?Math.abs(dy)>Math.abs(dx):arrow==='↑'?dy< -Math.abs(dx):dy>Math.abs(dx);
-  let q=ok?100:58;current.qualityMethod=Math.min(current.qualityMethod,q);methodDone(q);beep(ok?680:250,.13)
- }
-}
 function methodDone(q){
  if(modal)return;
  let j=current,k=j.currentRecipeStep,task=j.d.steps[k];
  modal='method';lockScene(true);document.querySelector('.stage-main').classList.add(task.t==='move'?'stir-motion':'scoop-motion');
- let effect=document.createElement('b');effect.className='quality';effect.textContent=q===100?'漂亮！':task.t==='heat'?'火候偏了':'方向偏了';document.querySelector('.stage-main').append(effect);
+ let effect=document.createElement('b');effect.className='quality';effect.textContent=q===100?'漂亮！':task.t==='heat'?'火候偏了':'手艺 '+q+' 分';document.querySelector('.stage-main').append(effect);
  setTimeout(()=>{
   if(current!==j||modal!=='method')return;
   j.doneSteps[k]=true;j.methodAt++;progressStep(j);modal='';lockScene(false);render()
@@ -953,14 +945,16 @@ function planDay(slot=scheduleF()){
  let newcomer=pool.find(i=>!visit(i).count);if(newcomer!==undefined){let k=ids.indexOf(newcomer);if(k>0)[ids[0],ids[k]]=[ids[k],ids[0]];else ids[0]=newcomer}
  return menuF(ids.map((id,k)=>({guest:id,id:k===0||k===4?favorites[id]:(saved.day*3+k*5)%12,spice:(id+2)%3})),slot)
 }
-function cardMessage(j){return j.closer?'压轴客 · 双倍小费':!visit(j.guest).count?'新街坊':visit(j.guest).badge?['','铜牌熟客','银牌熟客','金牌熟客'][visit(j.guest).badge]:'第 '+(visit(j.guest).count+1)+' 次来店'}
+function cardMessage(j){if(storyMode==='tour'&&tour13.desk()?.ids)return '长桌宴 · '+j.number+' / 5';
+ if(storyMode==='tour')return j.closer?'压轴 · 总分和手艺满 90 有奖':'寻味 · 第 '+j.number+' 碗';return j.closer?'压轴客 · 双倍小费':!visit(j.guest).count?'新街坊':visit(j.guest).badge?['','铜牌熟客','银牌熟客','金牌熟客'][visit(j.guest).badge]:'第 '+(visit(j.guest).count+1)+' 次来店'}
 function noteOrder(j,score,stars,total,tip,assembly,cook,pat){
  let i=j.guest,a=visit(i),first=!a.count,badge=a.badge;
- let bill={total,stars,score,tip,assembly,cook,pat,first,fly:j.bonus||0,dish:j.d.id,guest:i,ticket:score>=80?1:0};
+ let bill={...j.income,total,stars,score,tip,assembly,cook,pat,first,fly:j.bonus||0,dish:j.d.id,guest:i,ticket:score>=80?1:0};
  j.bill=bill;
  if(mode==='practice')return;
  if(j.story&&storyRecord().pages!==j.story.page-1)return;
- loyal(i,score);saved.street.xp+=score;saved.street.tickets+=bill.ticket;
+ if(storyMode==='tour'&&tour13.desk().bills.length!==j.number-1)return;
+ tour13.keep(j,bill);plate13.record(j,score);loyal(i,score);saved.street.xp+=score;saved.street.tickets+=bill.ticket;
  j.news=first?people[i]+'加入花车游行！':visit(i).badge>badge?'获得'+['','铜','银','金'][badge+1]+'牌！下次小费增加。':'熟客星　'+starsFor(i);
  if(j.story){let a=storyRecord();a.receipts.push(bill);a.pages++;if(a.pages%4===0)a.pending=a.pages}
  saved.cash+=total;saved.stars+=stars;persist()
@@ -1082,13 +1076,14 @@ function paintGame(dt){
 }
 for(let type of ['keydown','keyup'])addEventListener(type,ev=>{if(booth&&['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();booth[ev.key==='ArrowLeft'?'left':'right']=+(type==='keydown')}});
 function finishShift(){
+ if(storyMode==='tour'&&(!tour13.desk()||tour13.desk().bills.length!==dayPlan.length))return;
  let story=storyMode==='story';
  if(story){
   let a=storyRecord();if(a.pages!==(a.chapter+1)*4)return;
  }
- let bills=story?storyRecord().receipts.slice(-4):jobs.slice().sort((a,b)=>a.served-b.served).map(j=>j.bill);
+ let bills=story?storyRecord().receipts.slice(-4):storyMode==='tour'?tour13.desk().bills:jobs.slice().sort((a,b)=>a.served-b.served).map(j=>j.bill);
  let total=k=>bills.reduce((sum,v)=>sum+(v[k]??(k==='tip'?Math.max(0,v.total-recipes[storyList[storyRecord().chapter*4+bills.indexOf(v)].id].price):k==='ticket'?0:v.score)),0);
- report={story,day:saved.day,score:total('score'),total:total('total'),tips:total('tip'),tickets:total('ticket'),n:bills.length,ratings:['pat','cook','assembly'].map(k=>Math.round(total(k)/bills.length))};
+ report={story,craftPay:bills.reduce((s,v)=>s+(v.earned||0),0),day:saved.day,score:total('score'),total:total('total'),tips:total('tip'),tickets:total('ticket'),n:bills.length,ratings:['pat','cook','assembly'].map(k=>Math.round(total(k)/bills.length))};
  if(story){let a=storyRecord();if(a.settled===a.pages)return;a.pending=0;a.settled=a.pages}
  saved.day++;
  dayEarn=dayStars=0;settleMarket(bills)
@@ -1232,7 +1227,7 @@ function kitchen6(j){
  let rest=jobs.filter(v=>v!==j&&inStation(v,'cook')).sort((a,b)=>(a.heatStart??1e6)-(b.heatStart??1e6));
  let bins=hotRack6(j,holdItems,pick);
  let msg=pick?'拖入锅里　'+holdItems.filter(n=>!j.basePlaced.includes(n)).join('、'):heat?(holdsHeat()?'绿区保温　':'看准绿区　')+step.act:step.title+'　'+step.act;
- let stove=heat?'<div class="heatbar '+(upgrade(0)?'easy':'')+'"><i class="needle" style="left:'+heatPosition(j)+'%"></i></div><button class="heatAction gloss6 flame6" onclick="finishHeat()">'+step.act+'</button>':task==='move'?swipePanel(step):'';
+ let stove=heat?'<div class="heatbar '+(upgrade(0)?'easy':'')+'"><i class="needle" style="left:'+heatPosition(j)+'%"></i></div><button class="heatAction gloss6 flame6" onclick="finishHeat()">'+step.act+'</button>':task==='move'?craftPanel(step):'';
  return '<div class="bench-scenery">'+svg(1280,720,kitchenArt(true))+'</div>'+cookingNeighbor(rest[0],0)+(potFor8(j.d.id)&&!rest[1]?rearPot8(j,784,148,.34):cookingNeighbor(rest[1],1))+(choppingF(j)?'<div class="chopStationF">'+cutArtF(j)+'</div>':board6('hotrack6',bins))+renderPot6(j)+'<div class="cmd6">'+msg+'</div>'+stove
 }
 function dress6(j){
@@ -1241,9 +1236,9 @@ function dress6(j){
  all.forEach(v=>(liquids.includes(v.name)?sauces:items).push(barItem(v.name,'build',v.key,!j.buildLeft.includes(v))));
  let season=!done&&step?.t==='spice';
  let spiceBar=spice.map((n,k)=>barItem(n,'spice',k,!season));
- let text=done?'拖粉单到票夹　▶':mix?step.title+'　'+step.act:season?'调辣　'+spice[j.spice]:'下一样　'+j.buildLeft[0]?.name;
+ let text=done?(j.plate13?.money?'摆盘 +¥'+j.plate13.money+'　夹单出餐 ▶':'拖粉单到票夹　▶'):mix?step.title+'　'+step.act:season?'调辣　'+spice[j.spice]:'下一样　'+j.buildLeft[0]?.name;
  let holder='<button class="clamp6" id="finish6" onclick="serveOrder()" '+(done?'':'disabled')+' aria-label="出餐">'+svg(220,178,e(106,154,100,20,'#181b3159')+r(87,63,36,92,6,'#81868b',line,4)+e(105,147,76,18,'#adbabc',line,4)+r(17,12,181,115,10,'#4c5360',line,4)+r(25,20,165,99,8,done?'#39a438':'#696e78','#f2e7da',3)+word(108,68,done?'夹 单':'票 夹',32,'white',line,3)+word(108,103,done?'出餐 ▶':'# '+code6(j.number),24,'white')+r(64,2,89,28,4,'#faba37',line,4))+'</button>';
- return '<div class="bench-scenery">'+svg(1280,720,kitchenArt(false))+'</div>'+rearPot8(j,728,102,.318)+board6('coldrack6',items)+'<div class="sauces6">'+sauces.join('')+spiceBar.join('')+'</div><div class="build-bowl '+(done?'final6':'')+'" id="bowlTarget">'+bowl(j.d.id,bowlContents(j),false,done?j.spiceChoice:0,last,j.scatter||{})+([5,10].includes(j.d.id)?'':'<div class="steam-line"><i></i><i></i><i></i></div>')+'</div>'+holder+(mix?swipePanel(step):'')+'<div class="cmd6">'+text+'</div>'
+ return '<div class="bench-scenery">'+svg(1280,720,kitchenArt(false))+'</div>'+rearPot8(j,728,102,.318)+board6('coldrack6',items)+'<div class="sauces6">'+sauces.join('')+spiceBar.join('')+'</div><div class="build-bowl '+(done?'final6':'')+'" id="bowlTarget">'+bowl(j.d.id,bowlContents(j),false,done?j.spiceChoice:0,last,j.scatter||{})+([5,10].includes(j.d.id)?'':'<div class="steam-line"><i></i><i></i><i></i></div>')+'</div>'+holder+(mix?craftPanel(step):'')+plate13.panel(j)+'<div class="cmd6">'+text+'</div>'
 }
 function misplaced6(ev,j,name){
  let b=$('bowlTarget').getBoundingClientRect(),u=(ev.clientX-b.left)/b.width,v=(ev.clientY-b.top)/b.height;
@@ -1326,7 +1321,7 @@ function fullSlip(j,upto=99){
 }
 function tabMarkup(){
  let active=station==='serve'?'build':station;
- return '<div class="edge6"><button class="oval6" onclick="pauseGame()">菜单</button><b>'+(mode==='practice'?'练习':(storyMode==='story'?'剧情':'营业')+' · 第 '+(storyMode==='story'?storyRecord().chapter+1:saved.day)+' 天')+'</b></div><div class="three6">'+['order','cook','build'].map((st,i)=>{
+ return '<div class="edge6"><button class="oval6" onclick="pauseGame()">菜单</button><b>'+(mode==='practice'?'练习':(storyMode==='story'?'剧情':storyMode==='tour'?'寻味':'营业')+' · 第 '+(storyMode==='story'?storyRecord().chapter+1:saved.day)+' 天')+'</b></div><div class="three6">'+['order','cook','build'].map((st,i)=>{
  let num=jobs.filter(j=>inStation(j,st)).length;
  return '<button class="st6 '+(st===active?'lit6':'')+'" data-st="'+st+'" onclick="goStation(\''+st+'\')">'+navIcon(i)+'<b>'+['接单','开火','加料'][i]+'</b>'+(num?'<i>'+num+'</i>':'')+'</button>'
  }).join('')+'</div><div class="edge6"><b class="money6">¥ '+saved.cash+'</b><button class="oval6 book6" onclick="openBook()" aria-label="米粉谱">'+icon('book')+'</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button><button class="oval6" onclick="pauseGame()" aria-label="暂停游戏">'+icon('pause')+'</button></div>'
@@ -1387,7 +1382,7 @@ function goStation(st){
  selectJob(j.uid)
 }
 function advanceArrival(){
- if(storyMode==='story'||mode!=='day'||arrivals>=goal||jobs.filter(j=>!j.done).length>=pace().limit)return;
+ if(storyMode!=='free'||mode!=='day'||arrivals>=goal||jobs.filter(j=>!j.done).length>=pace().limit)return;
  newArrival();beep(787,.18);beep(1052,.16,.13);nextArrival=clock+pace().interval;
  if(station==='order'){current=jobs.find(j=>inStation(j,'order'));render()}
  else{nav.innerHTML=tabMarkup();toast('有客人进店了！')}
@@ -1402,7 +1397,8 @@ function render(){
  let displayStation=brew||(station==='serve'?'build':station);area.dataset.station=displayStation;
  area.innerHTML='<main class="stage-main zone6 '+(old!==displayStation?'wipe6':'')+'">'+(brew?potPage8(current,brew):station==='order'?orderScreen():station==='cook'?kitchen6(current):dress6(current))+'</main>';
  if(station==='order')shopPeople(performance.now());
- bindSwipe();bindScoop6();paint8(true);lastFrame=performance.now()
+ bindScoop6();paint8(true);lastFrame=performance.now();
+ if(!brew&&!modal&&station===current.status&&current.d.steps[current.currentRecipeStep]?.t==='move')craft13.open()
 }
 function writeOrder(){
  if(modal||slipDrag)return;
@@ -1431,7 +1427,7 @@ function writeOrder(){
   if(ended)return;
   let t=Math.max(0,((paused?at:now)-begin)*.001),idx=Math.min(steps.length-1,Math.floor((t-delay)/rate));
   if(t>=delay+steps.length*rate+.85){
-   if(!pace().hold&&!j.story){end();return}
+   if(!pace().hold&&!j.story&&storyMode!=='tour'){end();return}
    const ok=pane.querySelector('.skip6');if(!ok.classList.contains('written')){ok.textContent='记好了';ok.setAttribute('aria-label','记好了');ok.classList.add('written')}
   }
   requestAnimationFrame(tick);
@@ -1453,10 +1449,12 @@ function writeOrder(){
 }
 function drillResult(j,score,stars,total,assembly,cook,pat){
  let last=jobs.every(v=>v.done)&&arrivals>=goal;
- let marks=['等候','火候','加料'].map((label,k)=>'<div class="grade6"><b>'+label+'</b><span>'+[pat,cook,assembly][k]+'%</span></div>').join('');
+ let marks=['等候','厨艺','加料'].map((label,k)=>'<div class="grade6"><b>'+label+'</b><span>'+[pat,cook,assembly][k]+'%</span></div>').join('');
  let line1=j.story?j.story.after:(j.sliceF===7?'刀工 +¥3　':'')+(j.bonus?'飞勺 '+j.chain+' 连中 +¥'+j.bonus+'　':'')+(j.news||'练习不计收入');
+ if(storyMode==='tour'&&tour13.desk()?.ids)line1='长桌宴 · '+feast13.missions[tour13.desk().banquet];
+ if(j.newPlate)line1=j.newPlate+'　'+line1;
  let act=mode==='practice'?'<button class="oval6" onclick="startPractice('+j.d.id+')">再练一碗</button> <button class="oval6" onclick="hideModal();home()">回店里</button>':'<button class="oval6 continue6" onclick="nextOrder()">'+(last?'打烊结账':'继续下一张')+' ▶</button>';
- showModal('<div class="reaction6">'+svg(1280,720,diningRoom()+g(410,310,dinerKid(j.guest,1.1,1,{wave:score>80,happy:score>=90,disappointed:score<70}),1.48)+g(0,418,wood)+g(0,652,trimCounter)+g(182,390,bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice)),.92))+(j.story?comic12.stamp(j.story.page):'')+'<div class="aside7"><small style="background:'+speech7[j.guest][6]+'">'+(plain7()?'普通话':region7(j.guest))+'</small>'+read7(verdict7(j))+'</div><div class="rating6"><h1>'+people[j.guest]+' · '+j.d.name+' · '+score+' 分</h1><strong>'+('★'.repeat(stars)+'☆'.repeat(5-stars))+'</strong><div>'+marks+'</div><b>'+(mode==='practice'?'练习完成':'小费 ¥'+j.tip+'　共收 ¥'+total+(j.bill.ticket?'　游玩券 +1':''))+'</b><p>'+line1+'</p>'+act+'</div></div>',true);
+ showModal('<div class="reaction6">'+svg(1280,720,diningRoom()+g(410,310,dinerKid(j.guest,1.1,1,{wave:score>80,happy:score>=90,disappointed:score<70}),1.48)+g(0,418,wood)+g(0,652,trimCounter)+g(182,390,bare(bowl(j.d.id,bowlContents(j),false,j.spiceChoice,'',j.scatter||{})),.92))+(j.story?comic12.stamp(j.story.page):'')+'<div class="aside7"><small style="background:'+speech7[j.guest][6]+'">'+(plain7()?'普通话':region7(j.guest))+'</small>'+read7(verdict7(j))+'</div><div class="rating6"><h1>'+people[j.guest]+' · '+j.d.name+' · '+score+' 分</h1><strong>'+('★'.repeat(stars)+'☆'.repeat(5-stars))+'</strong><div>'+marks+'</div><b>'+(mode==='practice'?'练习完成':'共收 ¥'+total+'　小费 ¥'+j.tip+(j.bill.ticket?'　游玩券 +1':'')+'<small class="pay13">工序 ¥'+j.bill.work+'　备锅 ¥'+j.bill.prep+'　手艺 ¥'+j.bill.hand+(j.bill.plate?'　摆盘 ¥'+j.bill.plate:'')+((j.bill.extra+j.bill.commission)?'　奖励 ¥'+(j.bill.extra+j.bill.commission):'')+'</small>')+'</b><p>'+line1+'</p>'+act+'</div></div>',true);
  overlay.dataset.exit='order'
 }
 
@@ -1472,8 +1470,8 @@ function renderHome(){
  let a=storyRecord(),label=a.complete?'重温故事':a.chapter===3?'选择结局':a.chapter||a.pages?'继续营业':'开始营业';
  const wall=grad('dawn6','#f7951d','#ffec7b')+r(0,0,1280,800,0,'url(#dawn6)')+opacity(.49,rays(638,383,1,'#fffcbd'))+g(0,0,rep(20,i=>g(64*i,-18,rim('M0 0H64V79Q32 116 0 79Z',i%2?'#fff5d8':'#e94521',3))))+g(77,75,mark('M0 0V72',5)+g(0,81,silkBall(),1.08))+g(1195,84,mark('M0 0V70',5)+g(0,75,silkBall(),1.11));
  let side=(i,x,y,side)=>g(x,y,'<g id="homeStar'+i+'"></g>',1.39,side*6);
- let art=wall+side(2,170,410,1)+side(8,1114,422,-1)+g(0,581,wood)+g(0,699,trimCounter)+g(5,519,toolRack,.59)+g(1282,519,flip(toolRack),.59)+g(325,293,dish(0),1.37)+'<g id="titleSteam12"></g>'+shopLogo()+bright(357,417,1,-15)+bright(935,574,.8,5);
- area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="introAgain gloss6" onclick="comic12.start()">开场漫画</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button><button class="quick6 gloss6" onclick="quick6()">自由营业</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="programM()">▶ 放映室</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
+ let art=wall+side(2,170,410,1)+side(8,1114,422,-1)+g(0,581,wood)+g(0,699,trimCounter)+g(5,519,toolRack,.59)+g(1282,519,flip(toolRack),.59)+g(325,293,dish(0),1.37)+'<g id="titleSteam12"></g>'+shopLogo()+bright(357,417,1,-15)+bright(935,574,.8,5)+'<g id="feastMedals">'+(globalThis.feast13?.medals()||'')+'</g>';
+ area.innerHTML='<div class="foyer6">'+svg(1280,800,art)+'</div><div class="play6"><button class="introAgain gloss6" onclick="comic12.start()">开场漫画</button><button class="begin gloss6" onclick="storyOpen()">'+label+'</button><button class="visit13 gloss6" onclick="tour13.road()">赶圩寻味</button><button class="quick6 gloss6" onclick="quick6()">自由营业</button></div><div class="navbar6"><button class="oval6 open" onclick="hubOpen()">店铺管理</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;wear&quot;)">换装间</button><button class="oval6" onclick="hubOpen(&quot;free&quot;,&quot;parade&quot;)">花车游行</button><button class="oval6 theatre7" onclick="visitCast7()">街坊小剧场</button><button class="oval6 recipe-btn" onclick="openBook()">米粉谱</button><button class="oval6 watch" onclick="programM()">▶ 放映室</button><button class="oval6" onclick="toggleSound()" aria-label="切换声音">'+icon(saved.sound?'sound':'mute')+'</button></div>'
  animateTitle7(performance.now(),true)
 }
 let lastTitle7=-1;
@@ -1560,6 +1558,7 @@ const memory7=[
  ['鸭油拌卤岁，浇在切粉上。巷口那家就这么做的。','鸭油拌卤水，浇在切粉上。巷口那家就这么做的。','卤岁','卤水']
 ];
 function ask7(j){
+ if(j.letter13)return j.letter13
  let i=j.guest,f=speech7[i],v=j.story?memory7[j.story.page-1]:request7(i,j.d.id,visit(i).count%2===1);
  return v.length===2?[...v,f[1],f[2]]:v
 }
@@ -1758,7 +1757,7 @@ const stock8={
  '卤水':{name:'桂林卤水',put:['清水和猪骨','牛肉','八角和桂皮','罗汉果和豆豉'],c:['#602411','#a74513','#de7c24','#ffcb58'],scoops:1,end:'卤香熬透',desc:'本店用猪骨、牛肉、八角、桂皮、罗汉果和豆豉熬一锅底卤，旺火煮开，文火慢熬。滤干粉后淋一小勺，薄薄裹住粉。'},
  '骨汤':{name:'筒骨高汤',put:['猪筒骨','清水和姜片'],c:['#dfa859','#f6cf82','#ffe8a4','#ffffdc'],scoops:2,end:'骨汤熬好',desc:'筒骨配姜片加清水，烧开后撇去浮沫，再小火熬汤。老友粉的骨汤冲进炒锅，三鲜粉用这锅汤汆鲜料。'},
  '牛巴汁':{name:'牛巴原汁',put:['牛巴原汁','香料牛巴'],c:['#622010','#9c3514','#c55919','#fdad50'],scoops:1,end:'原汁浓了',reduce:true,desc:'本店将焖牛巴时留下的原汁和牛巴一起回锅，小火收浓，取汁淋在干捞粉上。'},
- '烧鸭卤汁':{name:'烧鸭卤汁',put:['烧鸭肉汁','烤鸭油'],c:['#892d10','#b64b0f','#df7e19','#ffce47'],scoops:1,end:'鸭油融入卤汁',reduce:true,desc:'本店用烧鸭滴下的肉汁和鸭油，回锅小火煨匀，淋在切粉上再拌开。'}
+ '烧鸭卤汁':{name:'烧鸭卤汁',put:['烧鸭腹中卤汁','烤鸭油'],c:['#892d10','#b64b0f','#df7e19','#ffce47'],scoops:1,end:'鸭油融入卤汁',reduce:true,desc:'本店把烤鸭腹中带着鸭油的卤汁回锅小火煨匀，淋在切粉上再拌开。'}
 };
 const potFor8=id=>['螺蛳汤','卤水','','骨汤','','卤水','卤水','骨汤','牛巴汁','','','烧鸭卤汁'][id];
 let pantry8={},action8=null,grab8=null;
@@ -1807,7 +1806,7 @@ function caption8(j,kind){
  return (def.scoops===2?'第 '+count+' / 2 勺　':'一小勺　')+'拖汤勺到右边的'+reel8(j.d)+'，松手浇入'
 }
 function liquidHue8(name){
- return stock8[name]?.c[1]||({'黄皮酱':'#d78d1b','酱汁':'#81370b','酱油膏':'#451a12','番茄汁':'#e73213','酸椒水':'#eb9423','酱油':'#562411','酸甜醋':'#ebaa38','不加辣油':'#ede4bf','牛巴原汁':'#772515','烧鸭肉汁':'#b14413','烤鸭油':'#ed9620'})[name]||'#dc250b'
+ return stock8[name]?.c[1]||({'黄皮酱':'#d78d1b','酱汁':'#81370b','酱油膏':'#451a12','番茄汁':'#e73213','酸椒水':'#eb9423','酱油':'#562411','酸甜醋':'#ebaa38','不加辣油':'#ede4bf','牛巴原汁':'#772515','烧鸭腹中卤汁':'#b14413','烤鸭油':'#ed9620'})[name]||'#dc250b'
 }
 function batchItems8(n){
  let dark='#512917';
@@ -1824,7 +1823,7 @@ function batchItems8(n){
  if(n==='八角和桂皮')return g(7,3,r(-40,-9,83,17,5,'#ca6c31',line,2.7)+mark('M-27 -3h51',3,'#ffc96f')+e(36,0,7,9,'#7c3619',line,2),1,32)+g(-17,7,star(),1.1,9)+g(20,-9,star(),.81,-19);
  if(n==='罗汉果和豆豉')return e(-12,-2,27,25,'#835326',line,2.8)+mark('M-33 0Q-29 -17 -16 -19',5,'#ebad6f')+e(-10,-2,7,6,'#5c3216')+rep(13,k=>g(20+15*cos(k*2),10+10*sin(k*4),e(0,0,8,4,'#4b3026',line,1.8),1,19*k));
  if(n==='牛肉'||n==='香料牛巴')return food(n==='牛肉'?'瘦肉':'牛巴')+(n==='香料牛巴'?g(21,-10,star(),.7):'');
- if(['牛巴原汁','烧鸭肉汁','烤鸭油'].includes(n))return e(0,0,49,27,liquidHue8(n),'#753b16',2)+mark('M-39 -4Q-25 -19 -11 -17M19 17L35 10',4,'#ffdf97');
+ if(['牛巴原汁','烧鸭腹中卤汁','烤鸭油'].includes(n))return e(0,0,49,27,liquidHue8(n),'#753b16',2)+mark('M-39 -4Q-25 -19 -11 -17M19 17L35 10',4,'#ffdf97');
  return food(n)
 }
 function stockPlate8(n,id,selected,passed){
@@ -2030,7 +2029,7 @@ function paint8(force=false){
  if(view==='fill'){main.innerHTML=fillArt8(j,b,t);return}
  let q=action8?.q||0,details=stock8[key],fx='',hot=b.phase==='boil'||b.phase==='skim';
  if(action8?.type==='add'){
-  let fromX=action8.x,fromY=action8.y,name=details.put[b.at],liquid=/清水|原汁|肉汁|烤鸭油/.test(name);
+  let fromX=action8.x,fromY=action8.y,name=details.put[b.at],liquid=/清水|原汁|肉汁|腹中卤汁|烤鸭油/.test(name);
   if(liquid){
    let jug=g(453,195,traySauceBody8(name),1.6,10+59*hold(q,0,.29,.69,1));
    fx=opacity(hold(q,0,.14,.87,1),jug)+splash8(525,338,t,q,25,/清水/.test(name)?'#9adcfa':liquidHue8(name))
@@ -2116,7 +2115,7 @@ function launch8(op,x,y,moved){
  let j=current,b=mode==='prep'?active9():batch8(potFor8(j.d.id)),d=stock8[b.kind];
  if(op==='add'&&mode==='prep'&&!moved){let r=document.querySelector('.next8').getBoundingClientRect();[x,y]=mouse8({clientX:r.x+r.width/2,clientY:r.y+r.height/2})}
  if(op==='fire'){metalTap();phase8(b,'slow');return}
- let liquid=/清水|原汁|肉汁|烤鸭油/.test(d.put[b.at]||'');
+ let liquid=/清水|原汁|肉汁|腹中卤汁|烤鸭油/.test(d.put[b.at]||'');
  if(op==='ladle'&&!moved){x=285;y=320}
  if(op==='ladle'&&moved)y=Math.min(y-48,450);
  if(op==='add'&&moved)y-=mode==='prep'?24:65;
@@ -2186,7 +2185,8 @@ function prepShift(kind='free'){
   let b=batch8(key);
   if(story&&a.pages%4){b.phase='ready';b.at=stock8[key].put.length}
  }
- if(!keys.length||story&&a.pages%4){openDay9();return}
+ if(story||kind==='tour')tour13.restore();
+ if(!keys.length||story&&a.pages%4||kind==='tour'&&tour13.desk().bills.length){openDay9();return}
  toastEl.hidden=true;renderDawn9();if(story)comic12.dawn(a.chapter);beep(654,.13);beep(826,.16,.14)
 }
 function active9(){return pantry8[dawn9.keys[dawn9.focus]]}
@@ -2194,7 +2194,7 @@ function ready9(){return dawn9.keys.filter(k=>pantry8[k].phase==='ready').length
 function openDay9(){
  if(mode!=='prep'||!dawn9||modal||grab8||action8||ready9()!==dawn9.keys.length)return;
  dawn9=null;toastEl.hidden=true;mode='day';station='order';clock=0;
- arrivals=storyMode==='story'?storyRecord().pages%4:0;
+ arrivals=storyMode==='story'?storyRecord().pages%4:storyMode==='tour'?tour13.desk().bills.length:0;
  newArrival();nextArrival=pace().interval;render();if(arrivals===1)shopMovie(false)
 }
 function stovePos9(i){
@@ -2300,7 +2300,7 @@ function paintDawn9(force=false){
  if(a){
   let q=a.q,x=pos.x,y=pos.y,z=pos.z;
   if(a.type==='add'){
-   let name=d.put[b.at],wet=/清水|原汁|肉汁|烤鸭油/.test(name);
+   let name=d.put[b.at],wet=/清水|原汁|肉汁|腹中卤汁|烤鸭油/.test(name);
    if(wet){
     let f= ease(q,0,.28);
     let pot=g(mix(a.x,x-72*z,f),mix(a.y,y-137*z,f)-35*sin(f*Math.PI),traySauceBody8(name),1.24*z+.33,10+59*hold(q,.18,.32,.72,1));
@@ -2325,7 +2325,7 @@ function showModal(contents,wide){stopGrab8();resetSlip();clearDrag();overlay.da
 function clockLabel(){let n=Math.max(0,150-Math.floor(clock));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function home(){cancel8();dawn9=null;dayEarn=dayStars=0;toastEl.hidden=true;storyMode='free';mode='home';current=null;station='order';renderHome()}
 function statusLabel(j){let text=badge8(j);if(text)return text;return j.status==='wait'?'待接单':j.status==='cook'?'煮粉中':j.status==='build'?'拌粉中':j.status==='serve'?'等出餐':'已出餐'}
-function holdsHeat(j=current){return pace().hold||j?.story||mode==='practice'}
+function holdsHeat(j=current){return storyMode==='tour'||pace().hold||j?.story||mode==='practice'}
 function heatPosition(j=current){
  if(!j||j.heatStart==null)return 50;
  let elapsed=clock-j.heatStart;
@@ -2348,7 +2348,11 @@ function createOrder(number,dishId,storySpec=null){
  let ms=d.steps.map((s,i)=>({s:s,i:i})).filter(x=>x.s.t==='heat'||x.s.t==='move');
  return prepOrder({uid:uid,number:number,d:d,guest:storySpec?storySpec.guest:locals[Math.floor(Math.random()*locals.length)],story:storySpec,spice:Math.floor(Math.random()*3),status:'wait',pat:100,done:false,doneSteps:Array(d.steps.length).fill(false),firstIndex:first,currentRecipeStep:first,baseItems:base,basePlaced:[],buildLeft:build,placed:[],methodList:ms,methodAt:0,qualityCook:100,qualityMethod:100,methodTotal:ms.length,mistakes:0,spiceDone:false,spiceChoice:-1})
 }
-function newArrival(){if(arrivals>=goal)return;let slot=arrivals,spec=storyMode==='story'?storyTicket(slot):null,j=createOrder(++arrivals,spec?.id??dayPlan[slot]?.id,spec);if(!spec&&dayPlan[slot]){j.guest=dayPlan[slot].guest;j.spice=dayPlan[slot].spice;j.closer=slot===goal-1}j.arrived=clock;jobs.push(j);if(!current||current.done)current=j}
+function newArrival(){if(arrivals>=goal)return;let slot=arrivals,spec=storyMode==='story'?storyTicket(slot):null,j=createOrder(++arrivals,spec?.id??dayPlan[slot]?.id,spec);if(!spec&&dayPlan[slot]){j.guest=dayPlan[slot].guest;j.spice=dayPlan[slot].spice;j.closer=slot===goal-1}if(storyMode==='tour'){
+ let run=tour13.desk();
+ j.closer=slot===goal-1;
+ j.letter13=tour13.dialog(run,j)
+ }j.arrived=clock;jobs.push(j);if(!current||current.done)current=j}
 
 function startPractice(id){cancel8();hideModal();storyMode='free';mode='practice';resetPots8();clock=0;dayEarn=dayStars=0;goal=1;arrivals=1;jobs=[createOrder(1,id)];current=jobs[0];current.status='cook';current.spice=1;station='cook';render();toast('自由练习 · '+current.d.name)}
 function selectJob(id){if(modal||action8||grab8)return;clearDrag();current=jobs.find(j=>j.uid===id);if(!current)return;station=current.status==='wait'?'order':current.status;renderMotion='station-enter';render();beep(470,.08)}
@@ -2384,7 +2388,7 @@ function openBook(){let cards=recipes.map(d=>'<button class="menu-card '+(memory
 function showRecipe(id){let d=recipes[id],flow=d.steps.map(s=>s.t==='spice'?spice[1]:s.title).join(' → ');showModal('<button class="modal-close" onclick="openBook()">×</button><h1>'+d.city+' · '+d.name+'</h1><div style="width:260px;margin:auto">'+bowl(id,[],true,0)+'</div><p style="text-align:left">'+d.note+'</p>'+desc8(d)+memoryNote(id)+'<p style="text-align:left"><b>游戏工序 · </b>'+flow+'</p><p><a target="_blank" rel="noreferrer" href="'+d.url+'">'+d.src+' ↗</a></p>'+(mode==='day'?'':'<button class="button gold" onclick="startPractice('+id+')">自由练这碗</button>')+' <button class="button" onclick="openBook()">返回粉谱</button>')}
 function openShop(){let body='<button class="modal-close" onclick="endDialog()">×</button><h1>粉铺小升级 · ¥'+saved.cash+'</h1><p>添件顺手的家伙什，忙起来更有底气。</p>'+upgrades.map((x,i)=>'<div style="display:flex;align-items:center;justify-content:space-between;border-top:2px dashed #bf9468;padding:13px 0"><span style="text-align:left">'+x[0]+'<br><small>'+x[1]+'</small></span><button class="button gold" '+(upgrade(i)||saved.cash<x[2]?'disabled':'')+' onclick="buyUpgrade('+i+')">'+(upgrade(i)?'已经买下':'¥'+x[2]+' 添置')+'</button></div>').join('');showModal(body)}
 function buyUpgrade(i){if(upgrade(i)||saved.cash<upgrades[i][2])return;saved.cash-=upgrades[i][2];saved.upgrades.push(i);persist();openShop();beep(810,.12)}
-function pauseGame(){if(mode==='prep'){pause9();return}if(current&&current.serving)return;showModal('<button class="modal-close" onclick="endDialog()">×</button><h1>歇口气</h1>'+modeButton7()+'<p style="text-align:left">点客人头顶的气泡。食材可以点按或拖放。上方小票可以拖动换位，点票切换订单。营业前分锅备好汤卤，整班从各自锅里舀取。粉下锅，火候到绿区再起锅。悠闲、剧情和练习会自动保温。按票加料，拖汤勺或点一下浇汤，再选辣度。最后把右边的粉单拖到票夹出餐。</p><p>'+(storyMode==='story'?'已完成的粉单自动保存。回店后，这一碗从接单开始。':'暂停时火候和耐心都会停止。自由营业提前回店会清空未完成的粉单，已收的餐费保留。')+'</p><button class="button gold" onclick="hideModal()">继续做粉</button> <button class="button teal" onclick="hubOpen(storyMode,&quot;wear&quot;,&quot;pause&quot;)">换装间</button> '+(mode==='practice'?'<button class="button" onclick="hideModal();home()">结束练习</button>':storyMode==='story'?'<button class="button" onclick="hideModal();home()">保存并回店</button>':'<button class="button" onclick="hideModal();home()">收起未完粉单</button>')+'')}
+function pauseGame(){if(mode==='prep'){pause9();return}if(current&&current.serving)return;showModal('<button class="modal-close" onclick="endDialog()">×</button><h1>歇口气</h1>'+modeButton7()+'<p style="text-align:left">点客人头顶的气泡。食材可以点按或拖放。上方小票可以拖动换位，点票切换订单。营业前分锅备好汤卤，整班从各自锅里舀取。粉下锅，火候到绿区再起锅。悠闲、剧情和练习会自动保温。按票加料，拖汤勺或点一下浇汤，再选辣度。最后把右边的粉单拖到票夹出餐。</p><p>'+(storyMode!=='free'?'已完成的粉单自动保存。回店后，这一碗从接单开始。':'暂停时火候和耐心都会停止。自由营业提前回店会清空未完成的粉单，已收的餐费保留。')+'</p><button class="button gold" onclick="hideModal()">继续做粉</button> <button class="button teal" onclick="hubOpen(storyMode,&quot;wear&quot;,&quot;pause&quot;)">换装间</button> '+(mode==='practice'?'<button class="button" onclick="hideModal();home()">结束练习</button>':storyMode!=='free'?'<button class="button" onclick="hideModal();home()">保存并回店</button>':'<button class="button" onclick="hideModal();home()">收起未完粉单</button>')+'')}
 function escapeModal(e){if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'&&modal==='dialog')endDialog()}addEventListener('keydown',escapeModal);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='home'&&!modal)pauseGame()});
 function frame(now){
@@ -2395,8 +2399,8 @@ function frame(now){
  else if((mode==='day'||mode==='practice')&&!modal){
   clock+=dt;process8();
   if(mode==='day'){
-   if(storyMode!=='story'&&!drag&&!slipDrag&&!action8&&clock>=nextArrival&&arrivals<goal&&jobs.filter(j=>!j.done).length<pace().limit)advanceArrival();
-   jobs.forEach(j=>{if(!j.done&&!j.story&&clock-j.arrived>pace().grace)j.pat=Math.max(0,j.pat-dt*(j.status==='wait'?.85:.35)*(upgrade(1)?.72:1)*pace().drain*decorPatience())});
+   if(storyMode==='free'&&!drag&&!slipDrag&&!action8&&clock>=nextArrival&&arrivals<goal&&jobs.filter(j=>!j.done).length<pace().limit)advanceArrival();
+   jobs.forEach(j=>{if(!j.done&&!j.story&&storyMode!=='tour'&&clock-j.arrived>pace().grace)j.pat=Math.max(0,j.pat-dt*(j.status==='wait'?.85:.35)*(upgrade(1)?.72:1)*pace().drain*decorPatience())});
   }
   updateStoves();let n=document.querySelector('.needle');if(n)n.style.left=heatPosition()+'%';
   let bar=document.querySelector('.daybar');if(bar&&mode==='day')bar.style.width=Math.max(0,100-clock/150*100)+'%';let cv=document.querySelector('.clock-value');if(cv&&mode==='day')cv.textContent=clockLabel();jobs.forEach(j=>{let q=document.querySelector('.qcard[data-uid="'+j.uid+'"] .pat-value');if(q)q.textContent=Math.ceil(j.pat);if(current&&current.uid===j.uid){let t=document.querySelector('#header .ticket-pat');if(t)t.textContent=Math.ceil(j.pat)}});

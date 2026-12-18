@@ -303,7 +303,7 @@ function leaveF(){
  exitMarket();home();layoutStreet(true)
 }
 function tryBonusF(j){
- if(mode!=='day'||j.story||!plateF()||j.attempted)return;
+ if(mode!=='day'||j.story||storyMode==='tour'||!plateF()||j.attempted)return;
  j.attempted=true;
  let last=jobs.filter(v=>v.done).sort((a,b)=>b.served-a.served)[0];
  j.beforeStreak=last?.chain||0;

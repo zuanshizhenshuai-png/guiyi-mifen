@@ -91,7 +91,7 @@ function labelW(name,art){return '<span class="artW">'+art+'</span><b>'+name+'</
 function homePadW(){
  const a=storyRecord();
  let opts=[['米粉谱',g(115,68,notebook(),.68,-9),openBook],['换装间',g(21,10,bare(costumePart(0,0)),.93),()=>hubOpen('free','wear')],['花车游行',g(115,70,silkBall(),.89,-10),()=>hubOpen('free','parade')],['街坊剧场',g(116,90,portrait(0,{eyes:'joy',mouth:'big'}),.79),()=>visitCast7()],['放映室',g(115,70,r(-78,-48,156,96,14,'#0c8078',line,7)+p('M-16 -30L33 0L-16 29Z','#ffdf67',line,5)+rep(4,i=>r(i*37-64,-56,20,16,4,'#fffce7',line,4)),1,-6),()=>programM()],['店铺管理',g(55,8,bare(navIcon(3)),2.5),()=>hubOpen()]];
- return buttonW('<b>'+textW(oneW('#game .begin'))+'</b><small>粉谱 '+a.pages+' / 12　▶</small>',storyOpen,'greenW storyW')+'<div class="homeTopW">'+buttonW('开场漫画',()=>comic12.start(),'darkW primaryW')+buttonW(navIcon(1)+'自由营业',quick6,'orangeW primaryW')+'</div><div class="featuresW">'+opts.map(([name,art,act])=>buttonW(labelW(name,svg(230,145,art)),act,'tileW')).join('')+'</div><div class="footerW"><b>'+titles[rank()]+'</b><span>第 '+saved.day+' 天</span>'+moneyW()+'</div>'
+ return buttonW('<b>'+textW(oneW('#game .begin'))+'</b><small>粉谱 '+a.pages+' / 12　▶</small>',storyOpen,'greenW storyW')+'<div class="homeTopW">'+buttonW('赶圩寻味',()=>tour13.road(),'greenW primaryW')+buttonW(navIcon(1)+'自由营业',quick6,'orangeW primaryW')+'</div><div class="featuresW">'+opts.map(([name,art,act])=>buttonW(labelW(name,svg(230,145,art)),act,'tileW')).join('')+'</div>'+buttonW('重看开场漫画',()=>comic12.start(),'darkW')+'<div class="footerW"><b>'+titles[rank()]+'</b><span>第 '+saved.day+' 天</span>'+moneyW()+'</div>'
 }
 function stockPadW(){
  let practice=mode==='practice',b=practice?batch8(potFor8(current.d.id)):active9(),d=stock8[b.kind];
@@ -130,13 +130,13 @@ function webIngredientW(n){
 function jobPadW(){
  let j=current,step=j.d.steps[j.currentRecipeStep],kind=potFor8(j.d.id),target=serveTarget8(j);
  let html=ticketPadW()+titleW(code6(j.number)+'　'+j.d.name,'<small>'+people[j.guest]+' · <i id="patW"></i></small>');
- if(j.status==='serve')return html+paperW(subW('已加好'+(j.spiceChoice?spice[j.spiceChoice]:'配料')+'，趁热端上桌吧。'))+buttonW('夹单出餐',serveOrder,'primaryW greenW');
+ if(j.status==='serve')return html+paperW(subW('已加好'+(j.spiceChoice?spice[j.spiceChoice]:'配料')+'，趁热端上桌吧。'))+(plate13.show(j)?buttonW(plate13.label(j),()=>plate13.open(),'primaryW orangeW'):j.plate13?.money?subW('摆盘工钱 ¥'+j.plate13.money):'')+buttonW('夹单出餐',serveOrder,'primaryW greenW');
  if(target){
   const b=pantry8[kind],s=stock8[kind].scoops;
   return html+paperW(titleW(stock8[kind].name,'<small>锅里还有 '+b.left+' 勺</small>')+subW(s===2?'舀进'+reel8(j.d)+' · 第 '+((j.served8||0)+1)+' / 2 勺':'沿粉面均匀淋一小勺'))+buttonW(ladleIcon8(kind)+(s===2?'舀一勺汤':'淋上'+kind),()=>launch8('ladle',285,320,false),'primaryW greenW')
  }
  if(step?.t==='heat')return html+(choppingF(j)?'<div class="chopPadF">'+cutArtF(j)+'</div>':'')+subW(step.title+(holdsHeat()?'，到绿区会保温，再点「':'，指针到绿区时点「')+step.act+'」。')+'<div class="heatW '+(upgrade(0)?'easyW':'')+'"><i id="tickW"></i></div>'+buttonW(step.act,finishHeat,'primaryW orangeW');
- if(step?.t==='move')return html+subW('顺着箭头滑动，或点按下方按钮。')+buttonW(step.title+'　'+step.act,()=>methodDone(100),'primaryW greenW swipeW');
+ if(step?.t==='move')return html+subW('点按进入手艺台。')+buttonW(step.title+'　'+step.act,()=>craft13.open(),'primaryW greenW');
  let mix=step?.t==='spice';
  let need=station==='cook'?j.baseItems.filter(n=>!j.basePlaced.includes(n)).join('、'):mix?spice[j.spice]:j.buildLeft[0]?.name;
  let opts=allW('#workarea .supply6:not(:disabled)').map(b=>b.getAttribute('aria-label').slice(2));
@@ -197,10 +197,10 @@ function specialPadW(type){
   return titleW(line1)+rowW(copyW($('moviePause'),'greenW',$('moviePause').ariaLabel)+language)+copyW($('movieSkip'),'darkW')
  }
  if(type==='book')return titleW('广西粉谱','<small>收录 '+storyRecord().pages+' / 12</small>')+'<div class="bookGridW">'+recipes.map(d=>buttonW(labelW(d.name,iconDishW(d.id)),()=>showRecipe(d.id),'tileW')).join('')+'</div>'+buttonW('关闭粉谱',endDialog,'darkW');
- if(type==='report')return paperW(titleW('早市收摊啦！',moneyW())+subW('送出 '+report.n+' 单　收入 ¥'+report.total+'　游玩券 +'+report.tickets)+subW(['等候','火候','加料'].map((n,i)=>n+report.ratings[i]+'%').join('　')))+choicesW('#overlay footer button','greenW');
+ if(type==='report')return paperW(titleW('早市收摊啦！',moneyW())+subW('送出 '+report.n+' 单　收入 ¥'+report.total+'　游玩券 +'+report.tickets)+subW(['等候','厨艺','加料'].map((n,i)=>n+report.ratings[i]+'%').join('　')))+choicesW('#overlay footer button','greenW');
  if(type==='result'){
   let j=current;
-  return paperW(titleW(textW(oneW('#overlay .rating6 h1')))+subW((plain7()?'普通话':region7(j.guest))+' · '+read7(verdict7(j)))+subW(textW(oneW('#overlay .rating6>b')))+subW((j.story?'粉谱 '+j.story.page+' / 12　':'')+textW(oneW('#overlay .rating6 p'))))+rowW(['等候','火候','加料'].map((v,i)=>'<b class="gradeW">'+v+' '+[j.bill.pat,j.bill.cook,j.bill.assembly][i]+'%</b>').join(''))+choicesW('#overlay .rating6 button','greenW')
+  return paperW(titleW(textW(oneW('#overlay .rating6 h1')))+subW((plain7()?'普通话':region7(j.guest))+' · '+read7(verdict7(j)))+subW(textW(oneW('#overlay .rating6>b')))+subW((j.story?'粉谱 '+j.story.page+' / 12　':'')+textW(oneW('#overlay .rating6 p'))))+rowW(['等候','厨艺','加料'].map((v,i)=>'<b class="gradeW">'+v+' '+[j.bill.pat,j.bill.cook,j.bill.assembly][i]+'%</b>').join(''))+choicesW('#overlay .rating6 button','greenW')
  }
  return type==='hub'?hubPadW():dialogPadW()
 }
@@ -250,19 +250,11 @@ padW.addEventListener('click',ev=>{
  wActions[+el.dataset.do]?.();layoutStreet(true)
 });
 padW.addEventListener('pointerdown',ev=>{
- const el=ev.target.closest('button.addW,.swipeW,#playMatW,.dragTileW');
+ const el=ev.target.closest('button.addW,#playMatW,.dragTileW');
  if(!el||modal==='method'||action8)return;
  if(el.classList.contains('dragTileW')){webPullW(ev,el);return}
  if(el.classList.contains('addW')){if(sceneW()===wScene)pickup8(ev,'add');return}
  if(el.id==='playMatW'){el.setPointerCapture(ev.pointerId);ballTouchW(ev);return}
- let x=ev.clientX,y=ev.clientY;el.setPointerCapture(ev.pointerId);
- el.onpointerup=e=>{
-  el.onpointerup=null;
-  if(modal||!current||Math.hypot(e.clientX-x,e.clientY-y)<16)return;
-  const dir=current.d.steps[current.currentRecipeStep].act,dx=e.clientX-x,dy=e.clientY-y;
-  methodDone((dir==='↔'?Math.abs(dx)>Math.abs(dy):dir==='↕'?Math.abs(dy)>Math.abs(dx):dir==='↑'?dy< -Math.abs(dx):dy>Math.abs(dx))?100:58)
- };
- el.onpointercancel=()=>el.onpointerup=null
 });
 function webPullW(ev,el){
  if(!ev.isPrimary||ev.button>0||drag)return;

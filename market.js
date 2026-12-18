@@ -208,13 +208,14 @@ function settleMarket(bills){
  d.xp=saved.street.xp;d.extra=done?1:0;
  saved.shifts=(saved.shifts||0)+1;
  d.stamp=saved.shifts;d.wage=d.stamp%3===0?60:0;
- d.feast=!d.story&&scheduleF()===2&&bills.every(v=>v.score>=90)&&bills.filter(v=>v.fly>0).length>=3?30:0;
+ if(storyMode==='tour')tour13.settle(d);
+ d.feast=storyMode==='free'&&!d.story&&scheduleF()===2&&bills.every(v=>v.score>=90)&&bills.filter(v=>v.fly>0).length>=3?30:0;
  saved.street.tickets+=d.extra;saved.cash+=d.wage+d.feast;d.bank=saved.cash;
  saved.lastMarket=JSON.parse(JSON.stringify(d));persist();shopMovie(true)
 }
 function showReport(replay=false){
  let d=report,newLevel=rank(d.xp)>rank(d.xp-d.score);
- let bars=['招待','火候','加料'].map((v,i)=>'<div class="resultBar"><b>'+v+'</b><span><i></i></span><strong>0%</strong></div>').join('');
+ let bars=['招待','厨艺','加料'].map((v,i)=>'<div class="resultBar"><b>'+v+'</b><span><i></i></span><strong>0%</strong></div>').join('');
  let counts=['餐费','小费','游玩券'].map((v,i)=>'<div class="countM">'+v+'<strong>—</strong></div>').join('');
  pageMarket('ledger','<div class="marketGrid"><div class="m-illustration">'+svg(660,720,'<g id="cashScene"></g>')+'<div class="m-ribbon">第 '+d.day+' 天 · '+d.n+' 碗</div><strong class="m-guest" id="rankNotice"></strong></div>'+
  '<section class="m-book"><div class="m-kicker">桂姨米粉铺　·　每日小账本</div><h1>'+(d.preview?'收档结算 · 试映':'收档结算')+'</h1>'+bars+'<div class="m-line">'+counts+'</div><p class="earningsM" id="earnings"></p><div id="mRank"></div><div id="ledgerFoot">'+clockTools('finishTally()')+'</div></section></div>');
@@ -241,13 +242,13 @@ function paintReport(t){
   let n=Math.round(d.ratings[i]*ease(a,.15+i*.82,1+i*.82));el.querySelector('i').style.width=n+'%';el.querySelector('strong').textContent=n+'%'
  });
  [...market.querySelectorAll('.countM strong')].forEach((el,i)=>el.textContent=(i===2?'× ':'¥ ')+Math.round([d.total-d.tips,d.tips,d.tickets+d.extra][i]*ease(a,2.7+i*.37,3.63+i*.37)));
- $('earnings').textContent=a<3.5?'正在核对小票…':'今日收入 ¥'+Math.round((d.total+d.wage+(d.feast||0))*ease(a,3.52,4.5))+(d.wage?' 含工钱 ¥60':'')+(d.feast?' 宴赏 ¥30':'')+'　存款 ¥'+d.bank;
+ $('earnings').textContent=a<3.5?'正在核对小票…':'今日收入 ¥'+Math.round((d.total+d.wage+(d.feast||0)+(d.prize13||0))*ease(a,3.52,4.5))+(d.craftPay?' 含工钱和奖励 ¥'+d.craftPay:'')+(d.prize13?(d.table13?' 宴赏 ¥'+d.prize13:' 稿费 ¥25'):'')+(d.wage?' 工钱 ¥60':'')+(d.feast?' 宴赏 ¥30':'')+'　存款 ¥'+d.bank;
  $('rankNotice').textContent=a<5?'辛苦啦，小满！':s.promoted?'升级啦！'+titles[lv]:'今天也辛苦啦！';
  $('mRank').innerHTML='<b>Lv.'+(lv+1)+'　'+titles[lv]+'　+'+Math.max(0,xp-d.xp+d.score)+' 分</b><div><i style="width:'+(lv===6?100:xp%350/3.5)+'%"></i></div>';
  if(!s.replay)mSound(a,[[.18,440],[.91,659],[1.74,784],[2.6,880],[2.92,0],[3.22,0],[3.5,0],[3.8,0],[4.1,0],[4.45,1047],[5.22,659],[5.44,784],[5.65,988],[5.88,1318,.26]]);
  if(a>=6.05){
   s.done=true;
-  $('ledgerFoot').innerHTML='<div class="m-line">'+mButton('重看','showReport()','dark')+(d.preview?mButton('回放映室','programM()','big green'):mButton('去逛夜市','nightMarket()','big green night'))+'</div>'
+  $('ledgerFoot').innerHTML='<div class="m-line">'+mButton('重看','showReport()','dark')+(d.preview?mButton('回放映室','programM()','big green'):(d.table13&&!d.history?mButton('揭晓宴评','feast13.result()','big green night'):d.letter13&&!d.history?mButton('拆开回信','tour13.reply('+d.letter13.i+','+d.letter13.a+',true)','big green night'):mButton('去逛夜市','nightMarket()','big green night')))+'</div>'
  }
 }
 
@@ -262,7 +263,7 @@ function nightMarket(){
  ];
  const text=d.first.length?d.first.map(i=>people[i]).join('、')+'加入了花车队！':'今晚的花车就要出发啦！';
  pageMarket('night','<div class="marketGrid"><div class="m-fair"><div class="m-ribbon">柳江夜市</div>'+svg(650,425,'<g id="fairStage"></g>')+'<div class="m-stamp"><strong>'+text+'</strong><div>'+rep(3,i=>'<i class="'+(i<stamp?'stamped':'')+'">'+(i<stamp?'好':'·')+'</i>')+'<b>'+(d.wage?'三天工钱 +¥60':'再收档 '+(3-stamp)+' 天领 ¥60')+'</b></div><span>'+challenge(d.day)[0]+'　'+(d.extra?'达成！多得 1 张券':'明天再接再厉')+'</span>'+'<div>'+mButton('★ 奖章册 '+honorsM.filter(row=>row[2]()).length+' / 8','medalsM()','awardsM')+mButton('飞勺闯关','fairToss12()','blue awardsM')+'</div></div></div>'+
- '<section class="m-book"><div class="m-kicker">存款 ¥'+saved.cash+'　·　游玩券 × '+saved.street.tickets+'</div><h1>收摊后，逛一逛</h1><div class="m-stalls">'+entries.map(([name,tag,action,art])=>mButton(svg(104,100,art)+'<span>'+name+'<small>'+tag+'</small></span>',action,'stall')).join('')+'</div><div class="m-line">'+mButton('回首页','report=null;exitMarket();home()','dark')+mButton('看日结','showReport(true)','blue')+(d.history?mButton('回放映室','programM()','green big'):mButton(d.story?'收档看故事':'准备下一天','exitMarket();afterReport()','green big next-day'))+'</div></section></div>');
+ '<section class="m-book"><div class="m-kicker">存款 ¥'+saved.cash+'　·　游玩券 × '+saved.street.tickets+'</div><h1>收摊后，逛一逛</h1><div class="m-stalls">'+entries.map(([name,tag,action,art])=>mButton(svg(104,100,art)+'<span>'+name+'<small>'+tag+'</small></span>',action,'stall')).join('')+'</div><div class="m-line">'+mButton('回首页','report=null;exitMarket();home()','dark')+mButton('看日结','showReport(true)','blue')+(d.history?mButton('回放映室','programM()','green big'):mButton(d.story?'收档看故事':d.table13?'再摆一桌':d.letter13?'继续寻味':'准备下一天','tour13.next()','green big next-day'))+'</div></section></div>');
  let roster=crowd(),art=grad('fair','#2d254e','#8a5982')+r(0,0,660,430,0,'url(#fair)')+rep(35,i=>bright(i*83%650,i*43%244,.22,9))+e(541,87,49,49,'#ffefae')+
  rep(19,i=>g(i*38,187+cos(i*5)*11,r(-20,0,42,136,1,'#233456')+p('M-34 0Q0 -10 0 -29Q9 -11 30 0Z','#1a2543')+rep(4,k=>r(-14+k%2*18,9+Math.floor(k/2)*28,11,17,2,'#efa743'))))+
  r(0,244,659,195,1,'#236278')+rep(24,i=>r(i*57%654,253+i*13%53,42,4,1,'#75dcd4'))+r(0,310,658,142,2,'#b47845',line,5)+rep(4,k=>mark('M0 '+(334+k*31)+'h655',4,'#854a2e'));
